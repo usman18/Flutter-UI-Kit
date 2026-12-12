@@ -1,17 +1,19 @@
 import 'package:appointment_app/pages/appointment_request_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'components/appointment_card.dart';
 import 'constants.dart';
 
 void main() => runApp(AppointmentApp());
 
 class AppointmentApp extends StatelessWidget {
+  const AppointmentApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        accentColor: Color(0xff2B7EFF),
-        primaryColor: Colors.white,
+        useMaterial3: false,
+        primaryColor: Colors.white, colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color(0xff2B7EFF)),
       ),
       home: HomePage(),
       debugShowCheckedModeBanner: false,
@@ -20,8 +22,10 @@ class AppointmentApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -227,10 +231,15 @@ class _HomePageState extends State<HomePage> {
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: FlatButton(onPressed: (){}, child: Text("ACCEPT",),
-                                textColor: Colors.white,
-                                color: kBlueColor,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                              child: TextButton(onPressed: (){},
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                  backgroundColor: kBlueColor,
+                                  padding: EdgeInsets.symmetric(horizontal: 16),
+                                  minimumSize: Size(88, 36),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                                ),
+                                child: Text("ACCEPT",),
                               ),
                             ),
                           ),
@@ -238,10 +247,15 @@ class _HomePageState extends State<HomePage> {
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: FlatButton(onPressed: (){}, child: Text("DECLINE",),
-                                textColor: Colors.grey[700],
-                                color: Colors.grey[300],
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                              child: TextButton(onPressed: (){},
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.grey[700],
+                                  backgroundColor: Colors.grey[300],
+                                  padding: EdgeInsets.symmetric(horizontal: 16),
+                                  minimumSize: Size(88, 36),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
+                                ),
+                                child: Text("DECLINE",),
                               ),
                             ),
                           ),

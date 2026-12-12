@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tour_info_app/components/label.dart';
 import 'package:tour_info_app/components/transparent_button.dart';
 import 'package:tour_info_app/tours_provider.dart';
@@ -10,24 +10,28 @@ import 'model/tour.dart';
 void main() => runApp(TourApp());
 
 class TourApp extends StatelessWidget {
+  const TourApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: HomePage(),
-      theme: ThemeData.dark(),
+      theme: ThemeData.dark(useMaterial3: false),
       debugShowCheckedModeBanner: false,
     );
   }
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
   ToursProvider toursProvider = ToursProvider();
-  Tour currentTour;
+  late Tour currentTour;
 
   @override
   void initState() {
@@ -42,15 +46,13 @@ class _HomePageState extends State<HomePage> {
       children: <Widget>[
         _buildBackground(),
         _buildGradient(),
-        Positioned(child: _buildContentUI(),
-          top: MediaQuery.of(context).size.height * 0.45,
+        Positioned(top: MediaQuery.of(context).size.height * 0.45,
           left: 20,
-          right: 20,
+          right: 20,child: _buildContentUI(),
         ),
-        Positioned(child: _buildControlButtons(),
-          bottom: 20,
+        Positioned(bottom: 20,
           left: 40,
-          right: 40,
+          right: 40,child: _buildControlButtons(),
         ),
 
       ],
@@ -62,7 +64,7 @@ class _HomePageState extends State<HomePage> {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.transparent, Colors.black.withOpacity(0.8)],
+          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
           stops: [0.3,1],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -76,12 +78,13 @@ class _HomePageState extends State<HomePage> {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.transparent, Colors.black.withOpacity(0.8)],
+          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
           stops: [0.7,1],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
       ),
+      height: double.infinity,
       child: CachedNetworkImage(
         imageUrl: currentTour.coverPic,
         fit: BoxFit.cover,
@@ -100,7 +103,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      height: double.infinity,
     );
   }
 
@@ -150,13 +152,17 @@ class _HomePageState extends State<HomePage> {
 
         Row(
           children: <Widget>[
-            RatingBarIndicator(
-              itemCount: 5,
-              rating: currentTour.rating,
-              itemBuilder: (context, index) => Icon(Icons.star, color: Colors.amber,),
-              itemSize: 20,
-              itemPadding: EdgeInsets.all(6),
-              direction: Axis.horizontal,
+            Padding(
+              padding: EdgeInsets.all(6),
+              child: RatingBar.builder(
+                itemCount: 5,
+                rating: currentTour.rating,
+                itemBuilder: (context, index) => Icon(Icons.star, color: Colors.amber,),
+                itemSize: 20,
+                itemSpacing: 12,
+                unratedColor: Colors.grey[200],
+                direction: Axis.horizontal,
+              ),
             ),
             SizedBox(
               width: 8,

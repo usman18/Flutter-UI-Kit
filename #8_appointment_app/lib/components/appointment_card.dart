@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:appointment_app/constants.dart';
 
 class AppointmentCard extends StatelessWidget {
@@ -8,7 +8,7 @@ class AppointmentCard extends StatelessWidget {
   final String name;
   final String dateTime;
 
-  const AppointmentCard({Key key, this.padding, this.isActive = false, this.name, this.dateTime}) : super(key: key);
+  const AppointmentCard({super.key, required this.padding, this.isActive = false, required this.name, required this.dateTime});
 
   @override
   Widget build(BuildContext context) {

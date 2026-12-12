@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 
 
@@ -8,7 +8,7 @@ class TabWidget extends StatelessWidget {
   final String label;
   final int unreadCount;
 
-  const TabWidget({Key key, this.label, this.unreadCount,}) : super(key: key);
+  const TabWidget({super.key, required this.label, required this.unreadCount,});
 
 
   @override
@@ -24,12 +24,12 @@ class TabWidget extends StatelessWidget {
           width: 8,
         ),
         Visibility(
-          visible: unreadCount != null && unreadCount > 0,
+          visible: unreadCount > 0,
           child: CircleAvatar(
             backgroundColor: Colors.blueGrey[300],
             radius: 10,
             child: Text(
-              unreadCount?.toString() ?? "",
+              unreadCount.toString(),
               style: TextStyle(
                 fontSize: 10,
                 color: Colors.white,

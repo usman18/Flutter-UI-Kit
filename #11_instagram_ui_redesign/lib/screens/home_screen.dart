@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:instagram_ui_redesign/screens/feed_screen.dart';
 import 'package:instagram_ui_redesign/screens/profile_screen.dart';
@@ -7,8 +7,10 @@ import 'package:instagram_ui_redesign/screens/search_screen.dart';
 import 'package:instagram_ui_redesign/widgets/fab.dart';
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -20,7 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Icon(FontAwesomeIcons.camera,
+        leading: Icon(FontAwesomeIcons.solidCamera.data,
           color: Colors.grey.shade800,
         ),
         title: Text("𝕴𝖓𝖘𝖙𝖆𝖌𝖗𝖆𝖒",
@@ -49,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildBottomNavigationBar(BuildContext context) {
 
     Color getColor(int index) {
-      return _currentBottomTab == index ? Theme.of(context).accentColor : Colors.grey.shade700;
+      return _currentBottomTab == index ? Theme.of(context).colorScheme.secondary : Colors.grey.shade700;
     }
 
     void refreshUI(int currentTab) {
@@ -59,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
 
-    return Container(
+    return SizedBox(
       height: 56,
       child: BottomAppBar(
         elevation: 8,

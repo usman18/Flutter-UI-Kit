@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:payments_app/provider/transactions_provider.dart';
 import 'dart:math';
 
@@ -7,11 +7,14 @@ import 'model/transaction.dart';
 void main() => runApp(PaymentsApp());
 
 class PaymentsApp extends StatelessWidget {
+  const PaymentsApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.dark().copyWith(
+      theme: ThemeData.dark(useMaterial3: false).copyWith(
         primaryColor: Color(0xff3A3A3A),
+        appBarTheme: AppBarTheme(backgroundColor: Color(0xff3A3A3A)),
       ),
       debugShowCheckedModeBanner: false,
       home: HomePage(),
@@ -20,12 +23,14 @@ class PaymentsApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  Random _random = Random();
+  final Random _random = Random();
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +156,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // ignore: unused_element
   Widget _buildAppBar() {
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -213,18 +219,18 @@ class _HomePageState extends State<HomePage> {
               return ListTile(
                 leading: CircleAvatar(
                   radius: 25,
+                  backgroundColor: Color.fromARGB(
+                    _random.nextInt(256),
+                    _random.nextInt(256),
+                    _random.nextInt(256),
+                    _random.nextInt(256),
+                  ),
                   child: Text(
                     transaction.name.substring(0, 2).toUpperCase(),
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
-                  ),
-                  backgroundColor: Color.fromARGB(
-                    _random.nextInt(256),
-                    _random.nextInt(256),
-                    _random.nextInt(256),
-                    _random.nextInt(256),
                   ),
                 ),
                 title: Text(transaction.name),
@@ -246,7 +252,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildSendMoneySection(context) {
+  Widget _buildSendMoneySection(BuildContext context) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       color: Theme.of(context).primaryColor,
@@ -276,18 +282,18 @@ class _HomePageState extends State<HomePage> {
                   children: <Widget>[
                     CircleAvatar(
                       radius: 25,
+                      backgroundColor: Color.fromARGB(
+                        _random.nextInt(256),
+                        _random.nextInt(256),
+                        _random.nextInt(256),
+                        _random.nextInt(256),
+                      ),
                       child: Text(
                         transaction.name.substring(0, 2).toUpperCase(),
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
-                      ),
-                      backgroundColor: Color.fromARGB(
-                        _random.nextInt(256),
-                        _random.nextInt(256),
-                        _random.nextInt(256),
-                        _random.nextInt(256),
                       ),
                     ),
                     SizedBox(

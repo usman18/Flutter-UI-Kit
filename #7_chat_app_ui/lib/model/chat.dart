@@ -3,13 +3,13 @@ import 'package:chat_app/model/message.dart';
 class Chat {
 
   String userName;
-  String profilePic;
+  late String profilePic;   //Set later, in ChatsScreen
   int unreadMessages;
   String timestamp;
   List<Message> messages;
   bool isActive;
 
-  Chat({this.userName, this.profilePic, this.unreadMessages, this.timestamp, this.messages, this.isActive});
+  Chat({required this.userName, required this.unreadMessages, required this.timestamp, required this.messages, required this.isActive});
 
 
 }

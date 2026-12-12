@@ -1,15 +1,17 @@
 import 'package:chat_app/pages/chats_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(ChatApp());
 
 class ChatApp extends StatelessWidget {
+  const ChatApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.dark().copyWith(
-        primaryColor: Color(0xff22232A),
-        accentColor: Color(0xff2489FF),
+      theme: ThemeData.dark(useMaterial3: false).copyWith(
+        primaryColor: Color(0xff22232A), colorScheme: ThemeData.dark(useMaterial3: false).colorScheme.copyWith(primary: Color(0xff2489FF), secondary: Color(0xff2489FF)),
+        appBarTheme: AppBarTheme(backgroundColor: Color(0xff22232A)),
       ),
       home: HomePage(),
       debugShowCheckedModeBanner: false,
@@ -18,8 +20,10 @@ class ChatApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -30,7 +34,7 @@ class _HomePageState extends State<HomePage> {
       body: ChatsScreen(),
       bottomNavigationBar: _buildBottomNavigationBar(),
       floatingActionButton: FloatingActionButton(onPressed: (){},
-        backgroundColor: Theme.of(context).accentColor,
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         child: Icon(Icons.add,
           color: Colors.white,
         ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:whatsapp_ui_redesign/ui/components/tab.dart';
 import 'package:whatsapp_ui_redesign/ui/pages/calls_screen.dart';
 import 'package:whatsapp_ui_redesign/ui/pages/chats_screen.dart';
@@ -15,14 +15,16 @@ var inactiveTabTextStyle = TextStyle(
 
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin{
-  TabController _tabController;
+  late TabController _tabController;
   int _currentTab = 1;
-  GlobalKey<ScaffoldState> _key = GlobalKey();
+  final GlobalKey<ScaffoldState> _key = GlobalKey();
 
   @override
   void initState() {
@@ -40,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    print('Current index is $_currentTab');
+    debugPrint('Current index is $_currentTab');
 
     return Scaffold(
       key: _key,
@@ -60,12 +62,11 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           controller: _tabController,
         ),
       ),
-      body: TabBarView(children: [
+      body: TabBarView(controller: _tabController,children: [
         StatusScreen(),
         ChatsScreen(),
         CallsScreen(),
       ],
-        controller: _tabController,
       ),
       floatingActionButton: FloatingActionButton(onPressed: (){
       },
@@ -83,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
       notchMargin: 6,
       elevation: 16,
       shape: CircularNotchedRectangle(),
-      child: Container(
+      child: SizedBox(
         height: 56,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -127,29 +128,27 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _showBottomSheet(BuildContext context) {
 
-    _key.currentState.showBottomSheet((context) {
-      return Container(
-        child: ListView(
-          shrinkWrap: true,
-          children: <Widget>[
-            ListTile(
-              leading: Icon(Icons.person_pin, color: Colors.blueGrey,),
-              title: Text("My Profile", style: TextStyle(color: Colors.blueGrey),),
-            ),
-            ListTile(
-              leading: Icon(Icons.chat, color: Colors.blueGrey,),
-              title: Text("New Chat", style: TextStyle(color: Colors.blueGrey),),
-            ),
-            ListTile(
-              leading: Icon(Icons.group, color: Colors.blueGrey,),
-              title: Text("New Group Chat", style: TextStyle(color: Colors.blueGrey),),
-            ),
-            ListTile(
-              leading: Icon(Icons.star, color: Colors.blueGrey,),
-              title: Text("Starred Messages", style: TextStyle(color: Colors.blueGrey),),
-            ),
-          ],
-        ),
+    _key.currentState?.showBottomSheet((context) {
+      return ListView(
+        shrinkWrap: true,
+        children: <Widget>[
+          ListTile(
+            leading: Icon(Icons.person_pin, color: Colors.blueGrey,),
+            title: Text("My Profile", style: TextStyle(color: Colors.blueGrey),),
+          ),
+          ListTile(
+            leading: Icon(Icons.chat, color: Colors.blueGrey,),
+            title: Text("New Chat", style: TextStyle(color: Colors.blueGrey),),
+          ),
+          ListTile(
+            leading: Icon(Icons.group, color: Colors.blueGrey,),
+            title: Text("New Group Chat", style: TextStyle(color: Colors.blueGrey),),
+          ),
+          ListTile(
+            leading: Icon(Icons.star, color: Colors.blueGrey,),
+            title: Text("Starred Messages", style: TextStyle(color: Colors.blueGrey),),
+          ),
+        ],
       );
     });
 

@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:whatsapp_ui_redesign/model/chat_model.dart';
 
 class ChatRow extends StatelessWidget {
   final Chat chat;
 
-  const ChatRow({Key key, @required this.chat}) : super(key: key);
+  const ChatRow({super.key, required this.chat});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class ChatRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: CircleAvatar(
                 radius: 3,
-                backgroundColor: Theme.of(context).accentColor,
+                backgroundColor: Theme.of(context).colorScheme.secondary,
               ),
             ),
           ),
@@ -68,7 +68,7 @@ class ChatRow extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: Theme.of(context).accentColor,
+          color: Theme.of(context).colorScheme.secondary,
         ),
       ),
       padding: EdgeInsets.all(2),
@@ -88,7 +88,7 @@ class ChatRow extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: CircleAvatar(
-        backgroundColor: Theme.of(context).accentColor,
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         radius: 7,
         child: Text(
           count,

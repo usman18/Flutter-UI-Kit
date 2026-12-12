@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Label extends StatelessWidget {
   final String label;
   final Color color;
 
 
-  Label({this.label, this.color = Colors.amber});
+  const Label({super.key, required this.label, this.color = Colors.amber});
 
   @override
   Widget build(BuildContext context) {

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SizeCard extends StatelessWidget {
   final String size;
 
-  const SizeCard({Key key, this.size}) : super(key: key);
+  const SizeCard({super.key, required this.size});
 
   @override
   Widget build(BuildContext context) {

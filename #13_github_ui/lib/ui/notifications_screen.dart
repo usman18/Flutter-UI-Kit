@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/providers/notification_provider.dart';
 import 'package:github_ui/ui/profile_screen.dart';
 import 'package:github_ui/ui/widgets/notification_widget.dart';
-import 'package:github_ui/model/notification.dart';
 
 import '../constants.dart';
 
 class NotificationsScreen extends StatelessWidget {
+  const NotificationsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

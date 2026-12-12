@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants.dart';
 
 class RoundCornerImage extends StatelessWidget {
   final String imageUrl;
 
-  const RoundCornerImage({Key key, @required this.imageUrl}) : super(key: key);
+  const RoundCornerImage({super.key, required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {

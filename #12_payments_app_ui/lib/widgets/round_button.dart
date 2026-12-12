@@ -1,14 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RoundButton extends StatelessWidget {
   final IconData icon;
-  final Function onTap;
+  final VoidCallback onTap;
 
-  const RoundButton({Key key, @required this.icon, @required this.onTap}) : super(key: key);
+  const RoundButton({super.key, required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return FlatButton(onPressed: onTap,
+    return TextButton(onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: Colors.black87,
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        minimumSize: Size(88, 36),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(2))),
+      ),
       child: CircleAvatar(
         backgroundColor: Colors.grey.shade300,
         foregroundColor: Colors.grey,

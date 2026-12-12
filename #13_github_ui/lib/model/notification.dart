@@ -1,3 +1,4 @@
+// ignore_for_file: constant_identifier_names
 
 class Notification {
 
@@ -13,7 +14,7 @@ class Notification {
   String timestamp;
   String userProfilePic;
 
-  Notification({this.notificationType, this.issue, this.title, this.description, this.timestamp, this.userProfilePic});
+  Notification({required this.notificationType, required this.issue, required this.title, required this.description, required this.timestamp, required this.userProfilePic});
 
 
 }

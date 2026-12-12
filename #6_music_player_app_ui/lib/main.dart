@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:music_player_app_ui/screens/song_details_screen.dart';
 import 'package:music_player_app_ui/songs_provider.dart';
@@ -10,21 +10,26 @@ import 'model/song.dart';
 void main() => runApp(MusicApp());
 
 class MusicApp extends StatelessWidget {
+  const MusicApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomeScreen(),
-      theme: ThemeData.dark().copyWith(
+      theme: ThemeData.dark(useMaterial3: false).copyWith(
         primaryColor: kPrimaryColor,
+        appBarTheme: AppBarTheme(backgroundColor: kPrimaryColor),
       ),
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -75,10 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBottomBar() {
 
-    Widget _buildCurrentSongSection() {
+    Widget buildCurrentSongSection() {
 
-      if (currentSongPosition == -1)
+      if (currentSongPosition == -1) {
         return Container();
+      }
 
       Song song = SongsProvider.songs[currentSongPosition % SongsProvider.songs.length];
 
@@ -117,11 +123,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         SizedBox(height: 6,),
-                        RatingBar(
+                        RatingBar.builder(
                           onRatingUpdate: (d){},
                           itemSize: 12,
                           unratedColor: Colors.grey,
-                          glowColor: Colors.white,
+                          glowStyle: RatingGlow(color: Colors.white),
                           allowHalfRating: true,
                           initialRating: song.rating,
                           itemCount: 5,
@@ -136,13 +142,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     Icon(Icons.skip_previous,),
                     SizedBox(width: 4,),
                     CurvedCard(
+                      topLeft: 12,
+                      bottomRight: 12,
+                      color: Color(0xff342D35),
                       child: Container(
                         padding: EdgeInsets.all(8),
                         child: Icon(Icons.pause,),
                       ),
-                      topLeft: 12,
-                      bottomRight: 12,
-                      color: Color(0xff342D35),
                     ),
                     SizedBox(width: 4,),
                     Icon(Icons.skip_next,),
@@ -171,7 +177,7 @@ class _HomeScreenState extends State<HomeScreen> {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          _buildCurrentSongSection(),
+          buildCurrentSongSection(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: <Widget>[

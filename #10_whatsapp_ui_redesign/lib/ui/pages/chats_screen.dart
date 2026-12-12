@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:whatsapp_ui_redesign/ui/components/chat_row.dart';
 
 import '../../chats_provider.dart';
 
 class ChatsScreen extends StatelessWidget {
   final ChatsProvider _provider = ChatsProvider();
+
+  ChatsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

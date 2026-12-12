@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ActionButton extends StatelessWidget {
   final IconData icon;
-  final Function onTap;
+  final VoidCallback onTap;
 
-  ActionButton({this.onTap, this.icon});
+  const ActionButton({super.key, required this.onTap, required this.icon});
 
   @override
   Widget build(BuildContext context) {

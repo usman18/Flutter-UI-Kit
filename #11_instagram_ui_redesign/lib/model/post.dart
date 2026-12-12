@@ -4,9 +4,9 @@ class Post {
   String imageUrl;
   String likes;
   String description;
-  String timestamp;
+  String? timestamp;
 
-  Post({this.profilePicUrl, this.username, this.imageUrl, this.likes, this.description, this.timestamp});
+  Post({required this.profilePicUrl, required this.username, required this.imageUrl, required this.likes, required this.description, this.timestamp});
 
 
 }

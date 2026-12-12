@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:music_player_app_ui/constants.dart';
 import 'curved_card.dart';
@@ -11,7 +11,7 @@ class SongRow extends StatelessWidget {
   final double rating;
   final String duration;
 
-  SongRow({this.songName, this.album, this.artistCoverPic, this.isPlaying = false, this.rating, this.duration});
+  const SongRow({super.key, required this.songName, required this.album, required this.artistCoverPic, this.isPlaying = false, required this.rating, required this.duration});
 
   @override
   Widget build(BuildContext context) {
@@ -52,11 +52,11 @@ class SongRow extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 6,),
-                    RatingBar(
+                    RatingBar.builder(
                       onRatingUpdate: (d){},
                       itemSize: 12,
                       unratedColor: Colors.grey,
-                      glowColor: Colors.white,
+                      glowStyle: RatingGlow(color: Colors.white),
                       allowHalfRating: true,
                       initialRating: rating,
                       itemCount: 5,
@@ -73,8 +73,7 @@ class SongRow extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Visibility(child: Icon(Icons.equalizer, size: 22,),
-                  visible: isPlaying,
+                Visibility(visible: isPlaying,child: Icon(Icons.equalizer, size: 22,),
                 ),
                 SizedBox(height: 8,),
                 Icon(Icons.more_vert, size: 22,),

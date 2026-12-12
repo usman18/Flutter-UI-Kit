@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/constants.dart';
 import 'package:github_ui/providers/repository_provider.dart';
 import 'package:github_ui/ui/widgets/repository_widget.dart';
@@ -8,8 +8,10 @@ const kTextStyle = TextStyle(
 );
 
 class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
   @override
-  _ProfileScreenState createState() => _ProfileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
@@ -59,21 +61,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Row(
               children: <Widget>[
                 ClipRRect(
-                  child: Container(
-                    child: Image.network(
-                      profilePic,
-                      height: 60,
-                      width: 60,
-                    ),
-                  ),
                   borderRadius: BorderRadius.all(
                     Radius.circular(8),
+                  ),
+                  child: Image.network(
+                    profilePic,
+                    height: 60,
+                    width: 60,
                   ),
                 ),
                 SizedBox(
                   width: 16,
                 ),
-                Container(
+                SizedBox(
                   height: 60,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

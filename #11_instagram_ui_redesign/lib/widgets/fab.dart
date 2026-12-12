@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InstagramFab extends StatelessWidget {
   final IconData icon;
-  final Function onTap;
+  final VoidCallback onTap;
 
-  const InstagramFab({Key key, @required this.icon, @required this.onTap}) : super(key: key);
+  const InstagramFab({super.key, required this.icon, required this.onTap});
 
 
   @override

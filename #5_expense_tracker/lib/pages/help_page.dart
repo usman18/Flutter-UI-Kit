@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class HelpPage extends StatelessWidget {
+  const HelpPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +30,7 @@ class HelpPage extends StatelessWidget {
                   colors: [Color(0xffFE9AAC), Color(0xffFE3ADA), Colors.pinkAccent],
                 ),
               ),
-              child: Icon(FontAwesomeIcons.handsHelping,
+              child: Icon(FontAwesomeIcons.handshakeAngle.data,
                   size: MediaQuery.of(context).size.width * 0.3,
                 ),
             ),

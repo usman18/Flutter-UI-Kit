@@ -1,6 +1,6 @@
 import 'package:expense_tracker/pages/help_page.dart';
 import 'package:expense_tracker/pages/stats_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'components/icon_button.dart';
@@ -8,23 +8,27 @@ import 'components/icon_button.dart';
 void main() => runApp(ExpenseTrackerApp());
 
 class ExpenseTrackerApp extends StatelessWidget {
+  const ExpenseTrackerApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "Expense Tracker",
       debugShowCheckedModeBanner: false,
       home: HomePage(),
-      theme: ThemeData.dark().copyWith(
-        primaryColor: Color(0xff1C1934),
-        accentColor: Colors.pink,
+      theme: ThemeData.dark(useMaterial3: false).copyWith(
+        primaryColor: Color(0xff1C1934), colorScheme: ThemeData.dark(useMaterial3: false).colorScheme.copyWith(secondary: Colors.pink),
+        appBarTheme: AppBarTheme(backgroundColor: Color(0xff1C1934)),
       ),
     );
   }
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -42,8 +46,7 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         children: <Widget>[
           _buildBody(),
-          Align(child: _buildBottomBar(),
-            alignment: Alignment.bottomCenter,
+          Align(alignment: Alignment.bottomCenter,child: _buildBottomBar(),
           ),
         ],
       ),
@@ -107,7 +110,7 @@ class _HomePageState extends State<HomePage> {
                 ),
                 Expanded(child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 12),
-                  child: Icon(FontAwesomeIcons.piggyBank,
+                  child: Icon(FontAwesomeIcons.piggyBank.data,
                     color: Color(0xffFB71BC),
                     size: 100,
                   ),
@@ -116,67 +119,65 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ),
-        Expanded(child: Container(
-          child: Column(
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20,),
-                child: Text("Recurring contribution",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+        Expanded(child: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20,),
+              child: Text("Recurring contribution",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+        
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24,),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  ActionButton(icon: FontAwesomeIcons.minus.data, onTap: () {
+                    if (amount == 1) {
+                      return;
+                    }
+                    setState(() {
+                      amount--;
+                    });
+                  }),
+                  Text("\$$amount", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),),
+                  ActionButton(icon: FontAwesomeIcons.plus.data, onTap: () {
+                    setState(() {
+                      amount++;
+                    });
+                  }),
+                ],
+              ),
+            ),
+        
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text("Next contribution date:",
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Color(0xff716E8A),
+                    ),
                   ),
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24,),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    ActionButton(icon: FontAwesomeIcons.minus, onTap: () {
-                      if (amount == 1) {
-                        return;
-                      }
-                      setState(() {
-                        amount--;
-                      });
-                    }),
-                    Text("\$$amount", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),),
-                    ActionButton(icon: FontAwesomeIcons.plus, onTap: () {
-                      setState(() {
-                        amount++;
-                      });
-                    }),
-                  ],
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Text("Next contribution date:",
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Color(0xff716E8A),
-                      ),
+        
+                  Text("15 Oct 2017",
+                    style: TextStyle(
+                      color: Color(0xff6D5ADB),
+                      fontSize: 14,
                     ),
-
-                    Text("15 Oct 2017",
-                      style: TextStyle(
-                        color: Color(0xff6D5ADB),
-                        fontSize: 14,
-                      ),
-                    ),
-
-                  ],
-                ),
-              )
-
-            ],
-          ),
+                  ),
+        
+                ],
+              ),
+            )
+        
+          ],
         )),
       ],
     );

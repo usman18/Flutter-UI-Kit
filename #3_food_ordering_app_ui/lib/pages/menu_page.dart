@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:food_ordering_app_ui/components/food_item_card.dart';
 import 'package:food_ordering_app_ui/pages/food_item_page.dart';
 import 'package:food_ordering_app_ui/providers/food_items_provider.dart';
 
 class MenuPage extends StatelessWidget {
+  const MenuPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -29,6 +31,7 @@ class MenuPage extends StatelessWidget {
             child: GridView.count(
               crossAxisCount: 2,
               childAspectRatio: 0.7,
+              physics: ClampingScrollPhysics(),
               children: FoodItemsProvider.items.map((item) {
                 return GestureDetector(
                   child: FoodItemCard(
@@ -41,7 +44,6 @@ class MenuPage extends StatelessWidget {
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => FoodItemPage(foodItem: item,))),
                 );
               }).toList(),
-              physics: ClampingScrollPhysics(),
             ),
           ),
         ),

@@ -3,6 +3,6 @@ class Recipient {
   String imageUrl;
   String name;
 
-  Recipient({this.imageUrl, this.name});
+  Recipient({required this.imageUrl, required this.name});
 
 }

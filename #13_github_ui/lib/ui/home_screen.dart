@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/ui/profile_screen.dart';
 
 import '../constants.dart';
@@ -8,6 +8,8 @@ const kTextStyle = TextStyle(
 );
 
 class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

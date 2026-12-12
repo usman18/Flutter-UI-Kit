@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:music_player_app_ui/components/curved_card.dart';
 import 'package:music_player_app_ui/constants.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -8,10 +8,10 @@ class SongDetailsScreen extends StatefulWidget {
 
   final Song song;
 
-  const SongDetailsScreen({Key key, this.song}) : super(key: key);
+  const SongDetailsScreen({super.key, required this.song});
 
   @override
-  _SongDetailsScreenState createState() => _SongDetailsScreenState();
+  State<SongDetailsScreen> createState() => _SongDetailsScreenState();
 }
 
 class _SongDetailsScreenState extends State<SongDetailsScreen> {
@@ -32,12 +32,12 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
       body: Stack(
         children: <Widget>[
           Align(
-            child: _buildBackgroundBox(),
             alignment: Alignment.center,
+            child: _buildBackgroundBox(),
           ),
           Align(
-            child: _buildMusicUI(),
             alignment: Alignment.center,
+            child: _buildMusicUI(),
           ),
         ],
       ),
@@ -65,7 +65,7 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
 
 
   Widget _buildMusicUI() {
-    return Container(
+    return SizedBox(
       width: MediaQuery.of(context).size.width * 0.8,
       child: ListView(
         physics: BouncingScrollPhysics(),
@@ -116,9 +116,9 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
                 )
               ],
             ),
-            RatingBar(
+            RatingBar.builder(
               itemSize: 20,
-              glowColor: Colors.white,
+              glowStyle: RatingGlow(color: Colors.white),
               allowHalfRating: true,
               unratedColor: Colors.grey,
               itemCount: 5,
@@ -215,10 +215,9 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
           children: <Widget>[
             IconButton(icon: Icon(Icons.shuffle), onPressed: () {}),
             IconButton(icon: Icon(Icons.skip_previous), onPressed: () {}),
-            CurvedCard(child: IconButton(icon: Icon(Icons.pause), onPressed: () {}),
-              color: Color(0xff302931),
+            CurvedCard(color: Color(0xff302931),
               topLeft: 12,
-              bottomRight: 12,
+              bottomRight: 12,child: IconButton(icon: Icon(Icons.pause), onPressed: () {}),
             ),
             IconButton(icon: Icon(Icons.skip_next), onPressed: () {}),
             IconButton(icon: Icon(Icons.loop), onPressed: () {}),

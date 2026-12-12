@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plants_shop_ui/components/feature_row.dart';
 
 import 'components/label.dart';
@@ -7,12 +7,15 @@ import 'components/size_card.dart';
 void main() => runApp(PlantsApp());
 
 class PlantsApp extends StatelessWidget {
+  const PlantsApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: PlantScreen(),
       theme: ThemeData(
+        useMaterial3: false,
         primaryColor: Color(0xff0A2129),
         primaryColorDark: Color(0xff0A2129),
       ),
@@ -21,6 +24,8 @@ class PlantsApp extends StatelessWidget {
 }
 
 class PlantScreen extends StatelessWidget {
+  const PlantScreen({super.key});
+
 
 
   @override
@@ -82,9 +87,9 @@ class PlantScreen extends StatelessWidget {
                           borderRadius: BorderRadius.all(Radius.circular(12),),
                         ),
                         margin: EdgeInsets.all(20),
-                        child: Image.network("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fyucca-palm-tree-pot-young-plant-many-green-leaves-black-background-56128357.jpg&f=1&nofb=1"),
                         height: 300,
                         width: 120,
+                        child: Image.network("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fyucca-palm-tree-pot-young-plant-many-green-leaves-black-background-56128357.jpg&f=1&nofb=1"),
                       ),
                     ],
                   ),
@@ -115,21 +120,19 @@ class PlantScreen extends StatelessWidget {
 
 
   Widget _buildBottomButton() {
-    return Container(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Text("Add to Cart - ", style: TextStyle(
-            color: Color(0xff0A2129),
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),),
-          Text("\$55", style: TextStyle(
-            color: Color(0xff799271),
-            fontSize: 22,
-          ),),
-        ],
-      )
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Text("Add to Cart - ", style: TextStyle(
+          color: Color(0xff0A2129),
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),),
+        Text("\$55", style: TextStyle(
+          color: Color(0xff799271),
+          fontSize: 22,
+        ),),
+      ],
     );
   }
 

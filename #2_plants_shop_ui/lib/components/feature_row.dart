@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FeatureRow extends StatelessWidget {
   final String feature;
   final IconData icon;
 
-  const FeatureRow({Key key, this.feature, this.icon}) : super(key: key);
+  const FeatureRow({super.key, required this.feature, required this.icon});
   
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class FeatureRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: <Widget>[
-          Icon(this.icon, color: Color(0xff799271),),
+          Icon(icon, color: Color(0xff799271),),
           SizedBox(width: 8,),
           Text(feature, style: TextStyle(color: Colors.white, fontSize: 14,),),
         ],

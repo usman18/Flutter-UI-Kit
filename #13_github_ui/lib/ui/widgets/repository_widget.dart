@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const kTextStyle = TextStyle(
   fontSize: 16,
@@ -15,7 +15,7 @@ class RepositoryWidget extends StatelessWidget {
   final String language;
   final int stars;
 
-  const RepositoryWidget({Key key, this.profilePic, this.username, this.repository, this.description, this.language, this.stars}) : super(key: key);
+  const RepositoryWidget({super.key, required this.profilePic, required this.username, required this.repository, required this.description, required this.language, required this.stars});
 
 
   @override

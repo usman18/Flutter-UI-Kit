@@ -3,9 +3,11 @@ import 'package:chat_app/chats_provider.dart';
 import 'package:chat_app/model/chat.dart';
 import 'package:chat_app/pages/chat_screen.dart';
 import 'package:chat_app/pictures_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ChatsScreen extends StatelessWidget {
+  const ChatsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,7 +32,7 @@ class ChatsScreen extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(
-            child: Container(
+            child: SizedBox(
               height: 180,
               child: ListView.builder(
                 itemBuilder: (_, position) {
@@ -45,14 +47,14 @@ class ChatsScreen extends StatelessWidget {
                       child: CachedNetworkImage(
                         imageUrl: ProfilePicturesProvider.pics[position],
                         placeholder: (context, url) => Container(color: Colors.transparent,
+                          height: 180,
+                          width: 100,
                           child: Center(child: CircularProgressIndicator()),
-                          height: 180,
-                          width: 100,
                         ),
-                        errorWidget: (context, url, error) => Container(
-                          child: Center(child: Icon(Icons.error)),
+                        errorWidget: (context, url, error) => SizedBox(
                           height: 180,
                           width: 100,
+                          child: Center(child: Icon(Icons.error)),
                         ),
                       )
                     ),
@@ -84,91 +86,89 @@ class ChatsScreen extends StatelessWidget {
                   onTap: () {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => ChatScreen(chat)));
                   },
-                  child: Container(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Stack(
-                            children: <Widget>[
-                              CircleAvatar(
-                                backgroundImage: NetworkImage(profilePic),
-                                radius: 25,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Stack(
+                          children: <Widget>[
+                            CircleAvatar(
+                              backgroundImage: NetworkImage(profilePic),
+                              radius: 25,
+                            ),
+                            Positioned(
+                              bottom: 1,
+                              right: 4,
+                              child: CircleAvatar(
+                                radius: 4,
+                                backgroundColor: chat.isActive ? Colors.green[700] : Colors.transparent,
                               ),
-                              Positioned(
-                                bottom: 1,
-                                right: 4,
-                                child: CircleAvatar(
-                                  radius: 4,
-                                  backgroundColor: chat.isActive ? Colors.green[700] : Colors.transparent,
-                                ),
-                              )
-                            ],
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Row(
-                                  children: <Widget>[
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: <Widget>[
-                                          Text(chat.userName),
-                                          SizedBox(
-                                            height: 4,
-                                          ),
-                                          Text(
-                                            chat.messages.last.message,
-                                            style: TextStyle(color: Colors.grey, fontSize: 13),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Column(
+                            )
+                          ],
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: <Widget>[
-                                        Text(
-                                          chat.timestamp,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: Colors.grey,
-                                          ),
-                                        ),
+                                        Text(chat.userName),
                                         SizedBox(
                                           height: 4,
                                         ),
-                                        chat.unreadMessages == 0
-                                            ? Text("")
-                                            : CircleAvatar(
-                                                backgroundColor: Color(0xff2489FF),
-                                                child: Text(
-                                                  "${chat.unreadMessages}",
-                                                  style: TextStyle(fontSize: 10),
-                                                ),
-                                                radius: 8,
-                                                foregroundColor: Colors.white,
-                                              ),
+                                        Text(
+                                          chat.messages.last.message,
+                                          style: TextStyle(color: Colors.grey, fontSize: 13),
+                                        ),
                                       ],
                                     ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 4,
-                                ),
-                                Divider(
-                                  color: Colors.grey,
-                                  thickness: 0.5,
-                                )
-                              ],
-                            ),
+                                  ),
+                                  Column(
+                                    children: <Widget>[
+                                      Text(
+                                        chat.timestamp,
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 4,
+                                      ),
+                                      chat.unreadMessages == 0
+                                          ? Text("")
+                                          : CircleAvatar(
+                                              backgroundColor: Color(0xff2489FF),
+                                              radius: 8,
+                                              foregroundColor: Colors.white,
+                                              child: Text(
+                                                "${chat.unreadMessages}",
+                                                style: TextStyle(fontSize: 10),
+                                              ),
+                                            ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 4,
+                              ),
+                              Divider(
+                                color: Colors.grey,
+                                thickness: 0.5,
+                              )
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 );

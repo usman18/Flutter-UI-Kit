@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:food_ordering_app_ui/components/action_button.dart';
 import 'package:food_ordering_app_ui/model/food_item.dart';
 
@@ -6,7 +6,7 @@ class FoodItemPage extends StatelessWidget {
   
   final FoodItem foodItem;
 
-  FoodItemPage({this.foodItem,});
+  const FoodItemPage({super.key, required this.foodItem,});
   
   @override
   Widget build(BuildContext context) {
@@ -17,8 +17,8 @@ class FoodItemPage extends StatelessWidget {
             _buildBody(context),
             _buildAppBar(context),
             Align(
-              child: _buildBottomBar(context),
               alignment: Alignment.bottomCenter,
+              child: _buildBottomBar(context),
             ),
           ],
         ),
@@ -45,6 +45,7 @@ class FoodItemPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Expanded(child: Text(foodItem.itemName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600,),)),
 
@@ -59,11 +60,10 @@ class FoodItemPage extends StatelessWidget {
                     Text(foodItem.rating, style: TextStyle(color: Colors.red, fontSize: 14,),),
 
                   ],
-                  mainAxisAlignment: MainAxisAlignment.center,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 20,),
-                  child: Text(foodItem.price + "\$", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),),
+                  child: Text("${foodItem.price}\$", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),),
                 ),
 
                 Text("Some random text picked from somewhere just to get plenty of text, so please ignore what follows next. This application makes it possible using the convenient interface not only to order an interesting dish for yourself, but also to pay for the entire order with the ability to leave a tip to the waiter.",
@@ -102,16 +102,21 @@ class FoodItemPage extends StatelessWidget {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(12,),
-              child: Icon(Icons.favorite_border, color: Theme.of(context).accentColor,),
+              child: Icon(Icons.favorite_border, color: Theme.of(context).colorScheme.secondary,),
             ),
           ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16,),
-              child: RaisedButton(onPressed: () {},
-                padding: EdgeInsets.all(16,),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
-                color: Theme.of(context).accentColor,
+              child: ElevatedButton(onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.all(16,),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
+                  backgroundColor: Theme.of(context).colorScheme.secondary,
+                  foregroundColor: Colors.white,
+                  elevation: 2,
+                  minimumSize: Size(88, 36),
+                ),
                 child: Text("Add to Cart", style: TextStyle(
                   fontSize: 16,
                   color: Colors.white,

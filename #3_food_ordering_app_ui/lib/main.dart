@@ -1,26 +1,29 @@
-import 'package:flutter/material.dart';
-import 'package:food_ordering_app_ui/pages/food_item_page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:food_ordering_app_ui/pages/liked_page.dart';
 import 'package:food_ordering_app_ui/pages/menu_page.dart';
 import 'package:food_ordering_app_ui/pages/previous_orders_page.dart';
 import 'package:food_ordering_app_ui/pages/profile_page.dart';
-import 'package:food_ordering_app_ui/providers/food_items_provider.dart';
 
 import 'components/action_button.dart';
-import 'components/food_item_card.dart';
-import 'model/food_item.dart';
 
 void main() => runApp(FoodOrderingApp());
 
 class FoodOrderingApp extends StatelessWidget {
+  const FoodOrderingApp({super.key});
+
   
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Food App',
       theme: ThemeData(
-        accentColor: Color(0xff127A73),
-        primaryColor: Colors.white,
+        useMaterial3: false,
+        primaryColor: Colors.white, colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color(0xff127A73)),
+        // Flutter 1.x coloured a focused (light) TextField with primaryColor; keep that.
+        inputDecorationTheme: InputDecorationThemeData(
+          focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: Colors.white, width: 2)),
+          prefixIconColor: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.focused) ? Colors.white : Colors.black45),
+        ),
       ),
       debugShowCheckedModeBanner: false,
       home: HomePage(),
@@ -30,16 +33,18 @@ class FoodOrderingApp extends StatelessWidget {
 
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
 
-  List<Widget> _pages = [MenuPage(), LikedItemsPage(), PreviousOrdersPage(), ProfilePage()];
+  final List<Widget> _pages = [MenuPage(), LikedItemsPage(), PreviousOrdersPage(), ProfilePage()];
 
-  List<IconData> _bottomBarIcons = [Icons.home, Icons.favorite_border, Icons.calendar_today, Icons.person_outline,];
-  List<String> _bottomBarLabels = ["Menu", "Liked", "Orders", "Profile"];
+  final List<IconData> _bottomBarIcons = [Icons.home, Icons.favorite_border, Icons.calendar_today, Icons.person_outline,];
+  final List<String> _bottomBarLabels = ["Menu", "Liked", "Orders", "Profile"];
 
   int _currentBottomTabSelected = 0;
 
@@ -100,7 +105,7 @@ class _HomePageState extends State<HomePage> {
                           visible: position == _currentBottomTabSelected,
                           child: Text(_bottomBarLabels[position],
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: Theme.of(context).accentColor, fontSize: 12,),),
+                            style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 12,),),
                         )
                       ],
                     ),
@@ -119,7 +124,7 @@ class _HomePageState extends State<HomePage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: CircleAvatar(
-        backgroundColor: Theme.of(context).accentColor,
+        backgroundColor: Theme.of(context).colorScheme.secondary,
         radius: 4,
       ),
     );

@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TransparentButton extends StatelessWidget {
   final String text;
-  final Function onTap;
+  final GestureTapCallback onTap;
 
-  const TransparentButton({Key key, this.text, this.onTap}) : super(key: key);
+  const TransparentButton({super.key, required this.text, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class TransparentButton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
         borderRadius: BorderRadius.horizontal(right: Radius.circular(36), left: Radius.circular(36)),
-        color: Colors.grey.withOpacity(0.5)
+        color: Colors.grey.withValues(alpha: 0.5)
         ),
         padding: EdgeInsets.all(16),
         child: Center(child: Text(text,

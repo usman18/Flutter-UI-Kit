@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FoodItemCard extends StatelessWidget {
   final String imageUrl;
@@ -7,7 +7,7 @@ class FoodItemCard extends StatelessWidget {
   final String rating;
   final String price;
 
-  FoodItemCard({this.imageUrl, this.itemName, this.estimatedTime, this.rating, this.price});
+  const FoodItemCard({super.key, required this.imageUrl, required this.itemName, required this.estimatedTime, required this.rating, required this.price});
 
   @override
   Widget build(BuildContext context) {

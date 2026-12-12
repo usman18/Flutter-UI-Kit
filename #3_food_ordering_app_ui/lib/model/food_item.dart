@@ -5,6 +5,6 @@ class FoodItem {
   String rating;
   String price;
 
-  FoodItem({this.imageUrl, this.itemName, this.estimatedTime, this.rating, this.price});
+  FoodItem({required this.imageUrl, required this.itemName, required this.estimatedTime, required this.rating, required this.price});
 
 }

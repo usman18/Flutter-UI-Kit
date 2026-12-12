@@ -1,5 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:payments_app_ui/widgets/round_button.dart';
 import 'package:payments_app_ui/widgets/round_corner_button.dart';
 import 'package:payments_app_ui/widgets/round_corner_image.dart';
@@ -8,8 +8,10 @@ import '../constants.dart';
 import '../recipients_provider.dart';
 
 class PaymentsScreen extends StatefulWidget {
+  const PaymentsScreen({super.key});
+
   @override
-  _PaymentsScreenState createState() => _PaymentsScreenState();
+  State<PaymentsScreen> createState() => _PaymentsScreenState();
 }
 
 class _PaymentsScreenState extends State<PaymentsScreen> {
@@ -146,7 +148,6 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             ),
           ),
           CarouselSlider(
-            enableInfiniteScroll: true,
             items: RecipientsProvider.recipients.map((recipient) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
@@ -170,11 +171,15 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                 ],
               );
             }).toList(),
-            initialPage: 0,
-            height: 150,
-            viewportFraction: 0.3,
-            enlargeCenterPage: true,
-            scrollDirection: Axis.horizontal,
+            options: CarouselOptions(
+              enableInfiniteScroll: true,
+              initialPage: 0,
+              height: 150,
+              viewportFraction: 0.3,
+              enlargeCenterPage: true,
+              enlargeStrategy: CenterPageEnlargeStrategy.height,
+              scrollDirection: Axis.horizontal,
+            ),
           )
         ],
       ),
@@ -189,30 +194,36 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         child: Row(
           children: <Widget>[
             Expanded(
-              child: RaisedButton(onPressed: () {},
-                color: Colors.grey.shade300,
-                textColor: Colors.grey.shade600,
+              child: ElevatedButton(onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.grey.shade300,
+                  foregroundColor: Colors.grey.shade600,
+                  minimumSize: Size(88, 36),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
+                ),
                 child: Text("Cancel",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
               ),
             ),
             SizedBox(
               width: 16,
             ),
             Expanded(
-              child: RaisedButton(onPressed: () {},
-                color: kPrimaryColor,
-                textColor: Colors.white,
+              child: ElevatedButton(onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: kPrimaryColor,
+                  foregroundColor: Colors.white,
+                  minimumSize: Size(88, 36),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
+                ),
                 child: Text("Send",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
               ),
             ),
           ],

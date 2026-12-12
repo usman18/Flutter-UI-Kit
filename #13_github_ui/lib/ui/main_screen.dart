@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/ui/notifications_screen.dart';
 import 'package:github_ui/ui/search_screen.dart';
 
@@ -6,8 +6,10 @@ import '../constants.dart';
 import 'home_screen.dart';
 
 class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
   @override
-  _MainScreenState createState() => _MainScreenState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
 class _MainScreenState extends State<MainScreen> {
@@ -33,13 +35,13 @@ class _MainScreenState extends State<MainScreen> {
     return BottomNavigationBar(
       selectedItemColor: kAccentColor,
       items: [
-      BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.grey.shade600,), title: Text("Home"),
+      BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.grey.shade600,), label: "Home",
       activeIcon: Icon(Icons.home, color: kAccentColor,)
       ),
-      BottomNavigationBarItem(icon: Icon(Icons.notifications_none, color: Colors.grey.shade600,), title: Text("Notifications"),
+      BottomNavigationBarItem(icon: Icon(Icons.notifications_none, color: Colors.grey.shade600,), label: "Notifications",
       activeIcon: Icon(Icons.notifications, color: kAccentColor,)
       ),
-      BottomNavigationBarItem(icon: Icon(Icons.search, color: Colors.grey.shade600,), title: Text("Search",),
+      BottomNavigationBarItem(icon: Icon(Icons.search, color: Colors.grey.shade600,), label: "Search",
       activeIcon: Icon(Icons.search, color: kAccentColor,),
       ),
     ],

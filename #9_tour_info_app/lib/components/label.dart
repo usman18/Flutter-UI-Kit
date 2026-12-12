@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Label extends StatelessWidget {
   final String title;
   final IconData icon;
   final String subTitle;
 
-  const Label({Key key, this.title, this.icon, this.subTitle}) : super(key: key);
+  const Label({super.key, required this.title, required this.icon, required this.subTitle});
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,6 @@
 
 class Chat {
-  String profilePicUrl;
+  String? profilePicUrl;
   String name;
   String message;
   String timestamp;
@@ -8,7 +8,7 @@ class Chat {
 
 
 
-  Chat({this.profilePicUrl, this.name, this.message, this.timestamp, this.unseenCount});
+  Chat({this.profilePicUrl, required this.name, required this.message, required this.timestamp, required this.unseenCount});
 
 
 

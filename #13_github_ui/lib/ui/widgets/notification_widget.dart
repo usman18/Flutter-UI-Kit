@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NotificationWidget extends StatelessWidget {
 
@@ -9,76 +9,73 @@ class NotificationWidget extends StatelessWidget {
   final String timestamp;
   final String profilePic;
 
-  const NotificationWidget({Key key, this.notificationType, this.issue, this.title, this.description, this.timestamp, this.profilePic}) : super(key: key);
+  const NotificationWidget({super.key, required this.notificationType, required this.issue, required this.title, required this.description, required this.timestamp, required this.profilePic});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Column(
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _getNotificationIcon(notificationType),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Wrap(
-                      direction: Axis.vertical,
-                      spacing: 10,
-                      children: <Widget>[
-                        Text(issue ?? "",
-                          style: TextStyle(
-                            color: Colors.grey.shade700,
-                            fontSize: 17,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+    return Column(
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _getNotificationIcon(notificationType),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Wrap(
+                    direction: Axis.vertical,
+                    spacing: 10,
+                    children: <Widget>[
+                      Text(issue,
+                        style: TextStyle(
+                          color: Colors.grey.shade700,
+                          fontSize: 17,
                         ),
-                        Text(title,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(title,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          color: Colors.black,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Row(
+                        children: <Widget>[
+                          ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)),child: Image.network(profilePic,
+                            height: 24,
+                            width: 24,
+                          ),
+                          ),
+                          SizedBox(width: 12,),
+                          Text(description, style: TextStyle(
                             fontSize: 16,
-                            color: Colors.black,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        Row(
-                          children: <Widget>[
-                            ClipRRect(child: Image.network(profilePic,
-                              height: 24,
-                              width: 24,
-                            ),
-                              borderRadius: BorderRadius.all(Radius.circular(8)),
-                            ),
-                            SizedBox(width: 12,),
-                            Text(description, style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.grey.shade700
-                            ),)
-                          ],
-                        ),
-                      ],
-                    ),
+                            color: Colors.grey.shade700
+                          ),)
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-                Text(timestamp ?? "",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey.shade500
-                  ),
+              ),
+              Text(timestamp,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Colors.grey.shade500
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Divider(
-            height: 0,
-          )
-        ],
-      ),
+        ),
+        Divider(
+          height: 0,
+        )
+      ],
     );
   }
 

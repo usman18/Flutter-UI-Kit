@@ -9,6 +9,6 @@ class Repository {
   String language;
   int stars;
 
-  Repository({this.profilePicUrl, this.username, this.repository, this.description, this.language, this.stars});
+  Repository({required this.profilePicUrl, required this.username, required this.repository, required this.description, required this.language, required this.stars});
 
 }

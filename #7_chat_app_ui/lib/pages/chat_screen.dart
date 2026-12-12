@@ -1,14 +1,13 @@
 import 'package:chat_app/model/chat.dart';
 import 'package:chat_app/model/message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../chats_provider.dart';
 
 class ChatScreen extends StatelessWidget {
 
   final Chat chat;
 
-  ChatScreen(this.chat);
+  const ChatScreen(this.chat, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +31,14 @@ class ChatScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       elevation: 0,
       actions: <Widget>[
         Padding(
           padding: const EdgeInsets.all(16),
           child: Icon(Icons.phone,
-            color: Theme.of(context).accentColor,
+            color: Theme.of(context).colorScheme.secondary,
           ),
         )
       ],
@@ -77,13 +76,13 @@ class ChatScreen extends StatelessWidget {
   }
 
 
-  Widget _buildMyMessage(context, String msg) {
+  Widget _buildMyMessage(BuildContext context, String msg) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).accentColor,
+            color: Theme.of(context).colorScheme.secondary,
             borderRadius: BorderRadius.all(Radius.circular(20)),
           ),
           margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -105,9 +104,7 @@ class ChatScreen extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Expanded(child: Container(
-          child: Text(""),
-        )),
+        Expanded(child: Text("")),
         Container(
           decoration: BoxDecoration(
             color: Color(0xff535875),
@@ -165,7 +162,7 @@ class ChatScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(2.0),
             child: FloatingActionButton(onPressed: (){},
-              backgroundColor: Theme.of(context).accentColor,
+              backgroundColor: Theme.of(context).colorScheme.secondary,
               child: Icon(Icons.send,
                 color: Colors.white,
               ),

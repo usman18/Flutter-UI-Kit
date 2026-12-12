@@ -1,7 +1,9 @@
 import 'package:appointment_app/constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppointmentRequestPage extends StatelessWidget {
+  const AppointmentRequestPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -11,9 +13,9 @@ class AppointmentRequestPage extends StatelessWidget {
         children: <Widget>[
           _buildBackground(context),
           Positioned(
-            child: _buildContentUI(),
             top: MediaQuery.of(context).size.height * 0.27,
             left: 40,
+            child: _buildContentUI(),
           ),
         ],
       ),
@@ -138,9 +140,9 @@ class AppointmentRequestPage extends StatelessWidget {
           ),
           child: CircleAvatar(
             radius: 35,
-            child: Icon(Icons.call),
             foregroundColor: Colors.white,
             backgroundColor: kBlueLight,
+            child: Icon(Icons.call),
           ),
         ),
       ],
