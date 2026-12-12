@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokemon_app/model/pokemon.dart';
 
 import '../../constants.dart';
@@ -13,7 +13,7 @@ const kTextStyle = TextStyle(
 class PokemonListWidget extends StatelessWidget {
   final Pokemon pokemon;
 
-  const PokemonListWidget({Key key, this.pokemon}) : super(key: key);
+  const PokemonListWidget({super.key, required this.pokemon});
 
 
   @override
@@ -40,10 +40,9 @@ class PokemonListWidget extends StatelessWidget {
               child: CachedNetworkImage(
                 imageUrl: pokemon.img,
                 fit: BoxFit.fill,
-                placeholder: (context, url) => Container(child: Center(child: CircularProgressIndicator(
+                placeholder: (context, url) => Center(child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation(Colors.white),
                 )),
-                ),
                 errorWidget: (context, url, error) => Icon(Icons.error),
               ),
             ),

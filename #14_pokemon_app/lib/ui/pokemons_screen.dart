@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart';
 import 'package:pokemon_app/model/pokemon.dart';
 import 'package:pokemon_app/network_utils/pokemon_utils.dart';
@@ -10,8 +9,10 @@ import 'package:pokemon_app/ui/widgets/pokemon_list_widget.dart';
 import '../pokemon_cache.dart';
 
 class PokemonsScreen extends StatefulWidget {
+  const PokemonsScreen({super.key});
+
   @override
-  _PokemonsScreenState createState() => _PokemonsScreenState();
+  State<PokemonsScreen> createState() => _PokemonsScreenState();
 }
 
 class _PokemonsScreenState extends State<PokemonsScreen> {
@@ -19,7 +20,7 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
   bool gridView = false;
 
   bool pokemonsFetched = false;
-  Pokemons pokemons;
+  late Pokemons pokemons;
 
   @override
   void initState() {
@@ -27,9 +28,10 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
     PokemonUtils.getPokemons()
       .then((res) {
         Response response = res;
-        print(response.statusCode);
+        debugPrint("${response.statusCode}");
         pokemons = pokemonsFromJson(response.body);
         PokemonCache.pokemonsList = pokemons;
+        if (!mounted) return;
         setState(() {
           pokemonsFetched = true;
         });

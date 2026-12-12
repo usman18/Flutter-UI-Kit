@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:palette_generator/palette_generator.dart';
 import 'package:pokemon_app/model/pokemon.dart';
 
@@ -19,19 +19,19 @@ const kBodyTextStyle = TextStyle(
 class PokemonDetailScreen extends StatefulWidget {
   final Pokemon pokemon;
 
-  const PokemonDetailScreen({Key key, this.pokemon}) : super(key: key);
+  const PokemonDetailScreen({super.key, required this.pokemon});
 
 
   @override
-  _PokemonDetailScreenState createState() => _PokemonDetailScreenState();
+  State<PokemonDetailScreen> createState() => _PokemonDetailScreenState();
 }
 
 class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
-  Pokemon pokemon;
+  late Pokemon pokemon;
   List<Pokemon> pokemonEvolutions = [];
 
-  PaletteGenerator _paletteGenerator;
-  Color _darkVibrantColor; //will be generated from pallete generator
+  PaletteGenerator? _paletteGenerator;
+  Color _darkVibrantColor = kPrimaryColor; //will be generated from pallete generator
 
   bool isColorExtractedFromImage = false;
 
@@ -44,39 +44,46 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
   }
 
   void generatePallete() async {
-    _paletteGenerator = await PaletteGenerator.fromImageProvider(CachedNetworkImageProvider(widget.pokemon.img), maximumColorCount: 20);
+    try {
+      _paletteGenerator = await PaletteGenerator.fromImageProvider(CachedNetworkImageProvider(widget.pokemon.img), maximumColorCount: 20);
+    } catch (_) {
+      _paletteGenerator = null;
+    }
+    if (!mounted) return;
 
     if (_paletteGenerator != null) {
-      PaletteColor paletteColor = _paletteGenerator.darkVibrantColor;
+      PaletteColor? paletteColor = _paletteGenerator!.darkVibrantColor;
       setState(() {
         _darkVibrantColor = paletteColor?.color ?? kPrimaryColor;
         isColorExtractedFromImage = true;
       });
     } else {
-      isColorExtractedFromImage = true;
-      _darkVibrantColor = kPrimaryColor;         //Fall back color
+      setState(() {
+        isColorExtractedFromImage = true;
+        _darkVibrantColor = kPrimaryColor;         //Fall back color
+      });
     }
   }
 
   void populatePokemonEvolutions() {
-    List<Evolution> preEvolutions = pokemon.prevEvolution;
-    List<Evolution> nextEvolutions = pokemon.nextEvolution;
+    List<Evolution> preEvolutions = pokemon.prevEvolution ?? const [];
+    List<Evolution> nextEvolutions = pokemon.nextEvolution ?? const [];
 
-    preEvolutions?.forEach((evolution) {
-      Pokemon pokemon = PokemonCache.getPokemon(int.parse(evolution.num));
+    for (final evolution in preEvolutions) {
+      Pokemon? pokemon = PokemonCache.getPokemon(int.parse(evolution.num));
       if (pokemon != null) {
         pokemonEvolutions.add(pokemon);
       }
-    });
+    }
 
-    nextEvolutions?.forEach((evolution) {
-      Pokemon pokemon = PokemonCache.getPokemon(int.parse(evolution.num));
+    for (final evolution in nextEvolutions) {
+      Pokemon? pokemon = PokemonCache.getPokemon(int.parse(evolution.num));
       if (pokemon != null) {
         pokemonEvolutions.add(pokemon);
       }
-    });
+    }
 
-    print("Evolutions length is ${pokemonEvolutions.length}");
+    debugPrint("Evolutions length is ${pokemonEvolutions.length}");
   }
 
   @override
@@ -111,8 +118,8 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
               width: MediaQuery.of(context).size.width * 0.5,
               fit: BoxFit.fill,
               placeholder: (context, url) => Container(
-                child: LinearProgressIndicator(),
                 margin: EdgeInsets.all(24),
+                child: LinearProgressIndicator(),
               ),
               errorWidget: (context, url, error) => Icon(Icons.error),
             ),
@@ -137,17 +144,17 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           ),
           SizedBox(height: 4,),
           Wrap(
+            direction: Axis.horizontal,
+            spacing: 16,
             children: pokemon.type.map((typeElement) {
               return Chip(
                 label: Text(
-                  typeValues?.reverse[typeElement]?.toString() ?? "",
+                  typeValues.reverse[typeElement] ?? "",
                   style: kHeaderTextStyle,
                 ),
                 backgroundColor: _darkVibrantColor,
               );
             }).toList(),
-            direction: Axis.horizontal,
-            spacing: 16,
           ),
         ],
       ),
@@ -262,17 +269,17 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           ),
           SizedBox(height: 4,),
           Wrap(
+            direction: Axis.horizontal,
+            spacing: 16,
             children: pokemon.weaknesses.map((typeElement) {
               return Chip(
                 label: Text(
-                  typeValues?.reverse[typeElement]?.toString(),
+                  typeValues.reverse[typeElement] ?? "",
                   style: kHeaderTextStyle,
                 ),
                 backgroundColor: _darkVibrantColor,
               );
             }).toList(),
-            direction: Axis.horizontal,
-            spacing: 16,
           ),
         ],
       ),
@@ -305,8 +312,8 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                           imageUrl: pokemon.img,
                           fit: BoxFit.fill,
                           placeholder: (context, url) => Container(
-                            child: LinearProgressIndicator(),
                             margin: EdgeInsets.only(top: 24),
+                            child: LinearProgressIndicator(),
                           ),
                           errorWidget: (context, url, error) => Icon(Icons.error),
                         ),
@@ -362,7 +369,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           LinearProgressIndicator(
             value: pokemon.spawnChance,
             valueColor: AlwaysStoppedAnimation<Color>(_darkVibrantColor),
-            backgroundColor: _darkVibrantColor.withOpacity(0.3),
+            backgroundColor: _darkVibrantColor.withValues(alpha: 0.3),
           ),
         ],
       ),
@@ -404,7 +411,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           ],
         ),
         Text(
-          "#" + pokemon.id.toString(),
+          "#${pokemon.id}",
           style: kHeaderTextStyle.copyWith(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ],
