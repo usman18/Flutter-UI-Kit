@@ -1,19 +1,26 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:palette_generator/palette_generator.dart';
 import 'package:pokemon_app/model/pokemon.dart';
+import 'package:pokemon_app/ui/widgets/pokemon_image.dart';
 
 import '../constants.dart';
 import '../pokemon_cache.dart';
 
 const kHeaderTextStyle = TextStyle(
-  fontSize: 16,
+  fontSize: 15,
+  fontWeight: FontWeight.w500,
   color: Colors.white,
 );
 
-const kBodyTextStyle = TextStyle(
+const kValueTextStyle = TextStyle(
   fontSize: 16,
-  color: kPrimaryColor,
+  fontWeight: FontWeight.w700,
+  fontFeatures: kTabularFigures,
 );
 
 class PokemonDetailScreen extends StatefulWidget {
@@ -45,7 +52,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
 
   void generatePallete() async {
     try {
-      _paletteGenerator = await PaletteGenerator.fromImageProvider(CachedNetworkImageProvider(widget.pokemon.img), maximumColorCount: 20);
+      _paletteGenerator = await PaletteGenerator.fromImage(await _loadImageForPalette(), maximumColorCount: 20);
     } catch (_) {
       _paletteGenerator = null;
     }
@@ -63,6 +70,35 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
         _darkVibrantColor = kPrimaryColor;         //Fall back color
       });
     }
+  }
+
+  /// Decodes the artwork's pixels for the palette.
+  ///
+  /// Unlike PaletteGenerator.fromImageProvider this also listens for load
+  /// errors, so a failure falls back to the default colour at once instead of
+  /// after a 15 second timeout. On web the image host sends no CORS headers,
+  /// so the pixels can't be read and this fails fast: the screen then uses
+  /// kPrimaryColor. (The artwork itself still shows, via an HTML <img>.)
+  Future<ui.Image> _loadImageForPalette() {
+    final ImageProvider provider = kIsWeb ? NetworkImage(widget.pokemon.img) : CachedNetworkImageProvider(widget.pokemon.img);
+    final completer = Completer<ui.Image>();
+    final stream = provider.resolve(ImageConfiguration(devicePixelRatio: 1.0));
+    late ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (info, _) {
+        stream.removeListener(listener);
+        if (!completer.isCompleted) completer.complete(info.image);
+      },
+      onError: (error, stackTrace) {
+        stream.removeListener(listener);
+        if (!completer.isCompleted) completer.completeError(error, stackTrace);
+      },
+    );
+    stream.addListener(listener);
+    return completer.future.timeout(const Duration(seconds: 8), onTimeout: () {
+      stream.removeListener(listener);
+      throw TimeoutException('Palette image did not load');
+    });
   }
 
   void populatePokemonEvolutions() {
@@ -112,16 +148,12 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           alignment: Alignment.center,
           child: Hero(
             tag: pokemon.id,
-            child: CachedNetworkImage(
-              imageUrl: pokemon.img,
+            child: PokemonImage(
+              pokemon.img,
               height: MediaQuery.of(context).size.width * 0.5,
               width: MediaQuery.of(context).size.width * 0.5,
-              fit: BoxFit.fill,
-              placeholder: (context, url) => Container(
-                margin: EdgeInsets.all(24),
-                child: LinearProgressIndicator(),
-              ),
-              errorWidget: (context, url, error) => Icon(Icons.error),
+              fit: BoxFit.contain,
+              placeholderColor: Colors.white54,
             ),
           ),
         ),
@@ -137,22 +169,21 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
         children: <Widget>[
           Text(
             "Type",
-            style: kBodyTextStyle.copyWith(
-              fontWeight: FontWeight.w800,
-              color: _darkVibrantColor,
-            ),
+            style: kSectionTextStyle.copyWith(color: _darkVibrantColor),
           ),
-          SizedBox(height: 4,),
+          SizedBox(height: 8,),
           Wrap(
             direction: Axis.horizontal,
-            spacing: 16,
+            spacing: 8,
+            runSpacing: 8,
             children: pokemon.type.map((typeElement) {
               return Chip(
                 label: Text(
                   typeValues.reverse[typeElement] ?? "",
-                  style: kHeaderTextStyle,
+                  style: kHeaderTextStyle.copyWith(fontSize: 14),
                 ),
                 backgroundColor: _darkVibrantColor,
+                padding: EdgeInsets.symmetric(horizontal: 4),
               );
             }).toList(),
           ),
@@ -171,8 +202,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
               children: <Widget>[
                 Text(
                   pokemon.candy,
-                  style: kBodyTextStyle.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: kValueTextStyle.copyWith(
                     color: _darkVibrantColor,
                   ),
                   textAlign: TextAlign.center,
@@ -182,9 +212,9 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                 ),
                 Text(
                   "Candy",
-                  style: kBodyTextStyle.copyWith(
+                  style: kMetaTextStyle.copyWith(
                     fontSize: 12,
-                    color: _darkVibrantColor,
+                    color: _darkVibrantColor.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -193,16 +223,15 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           Container(
             margin: EdgeInsets.symmetric(horizontal: 8),
             height: MediaQuery.of(context).size.height * 0.05,
-            width: 2,
-            color: _darkVibrantColor,
+            width: 1.5,
+            color: _darkVibrantColor.withValues(alpha: 0.4),
           ),
           Expanded(
             child: Column(
               children: <Widget>[
                 Text(
                   pokemon.height,
-                  style: kBodyTextStyle.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: kValueTextStyle.copyWith(
                     color: _darkVibrantColor,
                   ),
                 ),
@@ -211,9 +240,9 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                 ),
                 Text(
                   "Height",
-                  style: kBodyTextStyle.copyWith(
+                  style: kMetaTextStyle.copyWith(
                     fontSize: 12,
-                    color: _darkVibrantColor,
+                    color: _darkVibrantColor.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -222,16 +251,15 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           Container(
             margin: EdgeInsets.symmetric(horizontal: 8),
             height: MediaQuery.of(context).size.height * 0.05,
-            width: 2,
-            color: _darkVibrantColor,
+            width: 1.5,
+            color: _darkVibrantColor.withValues(alpha: 0.4),
           ),
           Expanded(
             child: Column(
               children: <Widget>[
                 Text(
                   pokemon.weight,
-                  style: kBodyTextStyle.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: kValueTextStyle.copyWith(
                     color: _darkVibrantColor,
                   ),
                 ),
@@ -240,9 +268,9 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                 ),
                 Text(
                   "Weight",
-                  style: kBodyTextStyle.copyWith(
+                  style: kMetaTextStyle.copyWith(
                     fontSize: 12,
-                    color: _darkVibrantColor,
+                    color: _darkVibrantColor.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -261,23 +289,21 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
         children: <Widget>[
           Text(
             "Weakness",
-            style: kBodyTextStyle.copyWith(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: _darkVibrantColor,
-            ),
+            style: kSectionTextStyle.copyWith(color: _darkVibrantColor),
           ),
-          SizedBox(height: 4,),
+          SizedBox(height: 8,),
           Wrap(
             direction: Axis.horizontal,
-            spacing: 16,
+            spacing: 8,
+            runSpacing: 8,
             children: pokemon.weaknesses.map((typeElement) {
               return Chip(
                 label: Text(
                   typeValues.reverse[typeElement] ?? "",
-                  style: kHeaderTextStyle,
+                  style: kHeaderTextStyle.copyWith(fontSize: 14),
                 ),
                 backgroundColor: _darkVibrantColor,
+                padding: EdgeInsets.symmetric(horizontal: 4),
               );
             }).toList(),
           ),
@@ -295,40 +321,38 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
         children: <Widget>[
           Text(
             "Evolution",
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
+            style: kTitleTextStyle.copyWith(
+              fontSize: 22,
               color: _darkVibrantColor,
             ),
           ),
           SizedBox(height: 16,),
           Wrap(
             spacing: MediaQuery.of(context).size.width * 0.2,
+            runSpacing: 16,
+            alignment: WrapAlignment.center,
             direction: Axis.horizontal,
             children: pokemonEvolutions
                 .map((pokemon) => Column(
                       children: <Widget>[
-                        CachedNetworkImage(
-                          imageUrl: pokemon.img,
-                          fit: BoxFit.fill,
-                          placeholder: (context, url) => Container(
-                            margin: EdgeInsets.only(top: 24),
-                            child: LinearProgressIndicator(),
-                          ),
-                          errorWidget: (context, url, error) => Icon(Icons.error),
+                        PokemonImage(
+                          pokemon.img,
+                          width: 100,
+                          height: 100,
+                          placeholderColor: _darkVibrantColor.withValues(alpha: 0.3),
                         ),
+                        SizedBox(height: 4,),
                         Text(
                           pokemon.name,
-                          style: TextStyle(
-                            color: _darkVibrantColor,
+                          style: kNameTextStyle.copyWith(
                             fontSize: 16,
-                            fontWeight: FontWeight.w800,
+                            color: _darkVibrantColor,
                           ),
                         ),
                         Text(
                           "#${pokemon.num}",
-                          style: kBodyTextStyle.copyWith(
-                            color: _darkVibrantColor,
+                          style: kMetaTextStyle.copyWith(
+                            color: _darkVibrantColor.withValues(alpha: 0.7),
                           ),
                         ),
                       ],
@@ -352,24 +376,22 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
             children: <Widget>[
               Text(
                 "Spawn Chance",
-                style: kBodyTextStyle.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: _darkVibrantColor,
-                ),
+                style: kSectionTextStyle.copyWith(color: _darkVibrantColor),
               ),
               Text("${(pokemon.spawnChance * 100).round()} %",
-                style: kBodyTextStyle.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: _darkVibrantColor,
-                ),
+                style: kValueTextStyle.copyWith(color: _darkVibrantColor),
               ),
             ],
           ),
           SizedBox(height: 12,),
-          LinearProgressIndicator(
-            value: pokemon.spawnChance,
-            valueColor: AlwaysStoppedAnimation<Color>(_darkVibrantColor),
-            backgroundColor: _darkVibrantColor.withValues(alpha: 0.3),
+          ClipRRect(
+            borderRadius: BorderRadius.all(Radius.circular(4)),
+            child: LinearProgressIndicator(
+              value: pokemon.spawnChance,
+              minHeight: 6,
+              valueColor: AlwaysStoppedAnimation<Color>(_darkVibrantColor),
+              backgroundColor: _darkVibrantColor.withValues(alpha: 0.2),
+            ),
           ),
         ],
       ),
@@ -402,17 +424,17 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           children: <Widget>[
             Text(
               "Pokedex",
-              style: kHeaderTextStyle,
+              style: kHeaderTextStyle.copyWith(fontSize: 13, color: Colors.white70),
             ),
             Text(
               pokemon.name,
-              style: kHeaderTextStyle.copyWith(fontSize: 20, fontWeight: FontWeight.bold),
+              style: kTitleTextStyle.copyWith(color: Colors.white),
             ),
           ],
         ),
         Text(
           "#${pokemon.id}",
-          style: kHeaderTextStyle.copyWith(fontSize: 20, fontWeight: FontWeight.bold),
+          style: kTitleTextStyle.copyWith(color: Colors.white, fontFeatures: kTabularFigures),
         ),
       ],
     );

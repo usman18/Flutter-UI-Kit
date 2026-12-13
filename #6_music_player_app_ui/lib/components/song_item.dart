@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:music_player_app_ui/constants.dart';
+import 'cover_image.dart';
 import 'curved_card.dart';
 
 class SongRow extends StatelessWidget {
@@ -23,14 +24,11 @@ class SongRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Row(
           children: <Widget>[
-            ClipRRect(
+            CoverImage(
+              url: artistCoverPic,
+              height: 60,
+              width: 60,
               borderRadius: BorderRadius.only(topLeft: Radius.circular(12), bottomRight: Radius.circular(12),),
-              child: Image.network(
-                artistCoverPic,
-                height: 60,
-                width: 60,
-                fit: BoxFit.fill,
-              ),
             ),
             Expanded(
               child: Padding(
@@ -40,18 +38,17 @@ class SongRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(songName,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
+                      style: kSongTitleStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 6,),
+                    SizedBox(height: 4,),
                     Text(album,
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
+                      style: kSongSubtitleStyle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 6,),
+                    SizedBox(height: 8,),
                     RatingBar.builder(
                       onRatingUpdate: (d){},
                       itemSize: 12,
@@ -67,8 +64,8 @@ class SongRow extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 44, right: 8),
-              child: Text(duration,),
+              padding: const EdgeInsets.only(top: 40, right: 8),
+              child: Text(duration, style: kTimeStyle,),
             ),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,

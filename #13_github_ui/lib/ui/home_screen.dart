@@ -1,11 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/ui/profile_screen.dart';
+import 'package:github_ui/ui/widgets/network_picture.dart';
 
 import '../constants.dart';
-
-const kTextStyle = TextStyle(
-  fontSize: 16,
-);
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -22,16 +19,12 @@ class HomeScreen extends StatelessWidget {
               onTap: () {
                 Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen()));
               },
-              child: CircleAvatar(
-                radius: 15,
-                backgroundImage: NetworkImage(kProfilePic),
+              child: ClipOval(
+                child: NetworkPicture(kProfilePic, width: 30, height: 30, iconSize: 16),
               ),
             ),
             SizedBox(width: 16,),
-            Text("Home", style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),),
+            Text("Home", style: kTitleTextStyle,),
           ],
         ),
         actionsIconTheme: IconThemeData(
@@ -52,10 +45,10 @@ class HomeScreen extends StatelessWidget {
     Widget buildLabel(String label, IconData icon, Color color) {
       return ListTile(
         leading: ClipRRect(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
           child: Container(
-            height: 30,
-            width: 30,
+            height: 32,
+            width: 32,
             color: color,
             child: Icon(icon, size: 20 , color: Colors.white,),
           ),
@@ -77,13 +70,14 @@ class HomeScreen extends StatelessWidget {
           SizedBox(height: 20,),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text("My Work", style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),),
+            child: Text("My Work", style: kSectionTextStyle,),
           ),
-          SizedBox(height: 12,),
+          SizedBox(height: 8,),
           buildLabel("Issues", Icons.warning, Colors.green.shade500),
           buildLabel("Pull Requests", Icons.call_merge, Colors.indigoAccent),
           buildLabel("Repositories", Icons.book, Colors.purple),
           buildLabel("Organizations", Icons.people, Colors.deepOrange),
+          SizedBox(height: 8,),
         ],
       ),
     );

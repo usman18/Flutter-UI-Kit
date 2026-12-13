@@ -23,6 +23,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
       appBar: AppBar(
         title: Text(
           "Send Money",
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w300, letterSpacing: 0.2),
         ),
         elevation: 0,
         centerTitle: true,
@@ -35,7 +36,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
 
   Widget _buildBody() {
     return Container(
-      margin: EdgeInsets.only(top: 56),
+      margin: EdgeInsets.only(top: 48),
       height: double.maxFinite,
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -55,10 +56,10 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             child: Text(
               "How much would you like to send",
               textAlign: TextAlign.center,
-              style: kTextStyle.copyWith(color: Colors.grey.shade700),
+              style: kSectionTextStyle.copyWith(color: Colors.grey.shade700),
             ),
           ),
-          Divider(),
+          Divider(color: Colors.grey.shade200, height: 1,),
           _buildAmountSection(),
           _buildRecepientsSection(),
         ],
@@ -82,11 +83,15 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                 },
                 icon: Icons.remove,
               ),
-              Text(
-                "\$ $amount",
-                style: TextStyle(
-                  color: kPrimaryColor,
-                  fontSize: 42,
+              // Scales down rather than overflowing for 4-digit amounts on narrow phones.
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    "\$ $amount",
+                    maxLines: 1,
+                    style: kAmountTextStyle,
+                  ),
                 ),
               ),
               RoundButton(
@@ -110,7 +115,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             max: 2000,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 18),
+            padding: const EdgeInsets.symmetric(vertical: 16),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: kAmounts.map((amount) {
@@ -125,7 +130,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
               }).toList(),
             ),
           ),
-          Divider(),
+          Divider(color: Colors.grey.shade200, height: 1,),
         ],
       ),
     );
@@ -140,11 +145,8 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             padding: const EdgeInsets.symmetric(
               vertical: 16,
             ),
-            child: Text("Choose a recepient",
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600
-              ),
+            child: Text("Choose a recipient",
+              style: kSectionTextStyle.copyWith(color: Colors.grey.shade600),
             ),
           ),
           CarouselSlider(
@@ -158,14 +160,15 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
                     imageUrl: recipient.imageUrl,
                   ),
                   SizedBox(
-                    height: 4,
+                    height: 8,
                   ),
                   Text(
                     recipient.name,
-                    style: TextStyle(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: kLabelTextStyle.copyWith(
                       color: Theme.of(context).primaryColor,
                       fontSize: 12,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
@@ -187,46 +190,50 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
   }
 
   Widget _buildButtonsSection() {
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(kCornerRadius)));
     return Container(
       color: kBackgroundWhiteColor,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: ElevatedButton(onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.grey.shade300,
-                  foregroundColor: Colors.grey.shade600,
-                  minimumSize: Size(88, 36),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
-                ),
-                child: Text("Cancel",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: ElevatedButton(onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.grey.shade300,
+                    foregroundColor: Colors.grey.shade700,
+                    minimumSize: Size(88, 48),
+                    elevation: 0,
+                    shape: shape,
+                  ),
+                  child: Text("Cancel",
+                    style: kLabelTextStyle.copyWith(fontSize: 15),
                   ),
                 ),
               ),
-            ),
-            SizedBox(
-              width: 16,
-            ),
-            Expanded(
-              child: ElevatedButton(onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: kPrimaryColor,
-                  foregroundColor: Colors.white,
-                  minimumSize: Size(88, 36),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
-                ),
-                child: Text("Send",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
+              SizedBox(
+                width: 16,
+              ),
+              Expanded(
+                child: ElevatedButton(onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kPrimaryColor,
+                    foregroundColor: Colors.white,
+                    minimumSize: Size(88, 48),
+                    // Soft green-tinted shadow instead of the grey default.
+                    elevation: 4,
+                    shadowColor: kPrimaryColor.withValues(alpha: 0.4),
+                    shape: shape,
+                  ),
+                  child: Text("Send",
+                    style: kLabelTextStyle.copyWith(fontSize: 15),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

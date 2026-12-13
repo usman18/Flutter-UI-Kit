@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:instagram_ui_redesign/model/post.dart';
+import 'package:instagram_ui_redesign/widgets/profile_pic.dart';
+import 'package:instagram_ui_redesign/widgets/network_picture.dart';
 
 
 class PostWidget extends StatelessWidget {
@@ -10,6 +12,7 @@ class PostWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -18,13 +21,13 @@ class PostWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              _buildProfilePic(context),
-              SizedBox(width: 8,),
+              ProfilePic(profilePic: post.profilePicUrl, radius: 16,),
+              SizedBox(width: 12,),
               Expanded(
                 child: Text(post.username,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleSmall,
                 ),
               ),
               Icon(Icons.more_vert,
@@ -33,9 +36,12 @@ class PostWidget extends StatelessWidget {
              ],
           ),
         ),
-        Image.network(
+        NetworkPicture(
           post.imageUrl,
+          width: double.infinity,
           fit: BoxFit.cover,
+          iconSize: 40,
+          placeholderAspectRatio: 16 / 9,
         ),
         Row(
           children: <Widget>[
@@ -50,38 +56,20 @@ class PostWidget extends StatelessWidget {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+          padding: const EdgeInsets.only(left: 12, right: 12, bottom: 4),
           child: Text("${post.likes} likes",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
+            style: textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(post.description),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text(post.description, style: textTheme.bodyMedium),
         ),
-        SizedBox(height: 12,)
+        SizedBox(height: 16,)
       ],
     );
   }
-
-  Widget _buildProfilePic(BuildContext context) {
-
-    return Container(
-      padding: EdgeInsets.all(2),
-     decoration: BoxDecoration(
-       shape: BoxShape.circle,
-      border: Border.all(color: Theme.of(context).colorScheme.secondary),
-     ),
-      child: CircleAvatar(
-        radius: 16,
-        backgroundImage: NetworkImage(post.profilePicUrl),
-      ),
-    );
-
-
-  }
-
-
 }

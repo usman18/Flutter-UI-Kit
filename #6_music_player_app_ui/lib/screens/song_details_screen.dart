@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:music_player_app_ui/components/cover_image.dart';
 import 'package:music_player_app_ui/components/curved_card.dart';
 import 'package:music_player_app_ui/constants.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -23,9 +24,6 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
         elevation: 0,
         title: Text(
           "Player",
-          style: TextStyle(
-            fontSize: 16,
-          ),
         ),
       ),
       backgroundColor: Theme.of(context).primaryColor,
@@ -96,26 +94,24 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Column(
-              textBaseline: TextBaseline.alphabetic,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text("Album",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
+            Flexible(
+              child: Column(
+                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text("Album",
+                    style: kOverlineStyle,
                   ),
-                ),
-                SizedBox(height: 4,),
-                Text(widget.song.album,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                )
-              ],
+                  SizedBox(height: 4,),
+                  Text(widget.song.album,
+                    style: kSongTitleStyle.copyWith(fontSize: 18, color: Colors.white),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  )
+                ],
+              ),
             ),
+            SizedBox(width: 8,),
             RatingBar.builder(
               itemSize: 20,
               glowStyle: RatingGlow(color: Colors.white),
@@ -136,14 +132,11 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
 
 
   Widget _buildArtistCoverPic() {
-    return ClipRRect(
+    return CoverImage(
+      url: widget.song.artistCoverPic,
+      height: 300,
+      width: 100,
       borderRadius: BorderRadius.only(topLeft: Radius.circular(24), bottomRight: Radius.circular(24),),
-      child: Image.network(
-        widget.song.artistCoverPic,
-        height: 300,
-        width: 100,
-        fit: BoxFit.fill,
-      ),
     );
 
   }
@@ -162,12 +155,14 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Text(widget.song.songName,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+            Expanded(
+              child: Text(widget.song.songName,
+                style: kSongTitleStyle.copyWith(fontSize: 18),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
+            SizedBox(width: 8,),
             Icon(Icons.file_download),
           ],
         ),
@@ -183,7 +178,7 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: <Widget>[
-          Text("1:13"),
+          Text("1:13", style: kTimeStyle,),
           Expanded(
             child: Slider(value: 30,
               onChanged: (_) {},
@@ -193,7 +188,7 @@ class _SongDetailsScreenState extends State<SongDetailsScreen> {
               inactiveColor: Colors.grey,
             ),
           ),
-          Text("3:36"),
+          Text("3:36", style: kTimeStyle,),
         ],
       ),
     );

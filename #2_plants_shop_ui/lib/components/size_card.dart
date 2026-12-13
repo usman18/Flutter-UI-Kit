@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../styles.dart';
+
 class SizeCard extends StatelessWidget {
   final String size;
 
@@ -11,15 +13,10 @@ class SizeCard extends StatelessWidget {
       padding: EdgeInsets.all(24),
       margin: EdgeInsets.symmetric(horizontal: 8,),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
-        color: Color(0xff11323B),
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.card)),
+        color: AppColors.surface,
       ),
-      child: Text(size,
-        style: TextStyle(
-          fontSize: 16,
-          color: Colors.white,
-        ),
-      ),
+      child: Text(size, style: AppText.sizeValue),
     );
   }
 }

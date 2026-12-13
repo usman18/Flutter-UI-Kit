@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:whatsapp_ui_redesign/ui/styles.dart';
 
 
 
@@ -30,10 +31,7 @@ class TabWidget extends StatelessWidget {
             radius: 10,
             child: Text(
               unreadCount.toString(),
-              style: TextStyle(
-                fontSize: 10,
-                color: Colors.white,
-              ),
+              style: kCountStyle,
             ),
           ),
         ),

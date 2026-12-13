@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:instagram_ui_redesign/widgets/network_picture.dart';
 
 class ProfilePic extends StatelessWidget {
   final String profilePic;
@@ -12,11 +13,15 @@ class ProfilePic extends StatelessWidget {
       padding: EdgeInsets.all(2),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Theme.of(context).colorScheme.secondary),
+        border: Border.all(color: Theme.of(context).colorScheme.secondary, width: 1.5),
       ),
-      child: CircleAvatar(
-        backgroundImage: NetworkImage(profilePic),
-        radius: radius,
+      child: ClipOval(
+        child: NetworkPicture(
+          profilePic,
+          width: radius * 2,
+          height: radius * 2,
+          iconSize: radius * 0.8,
+        ),
       ),
     );
   }

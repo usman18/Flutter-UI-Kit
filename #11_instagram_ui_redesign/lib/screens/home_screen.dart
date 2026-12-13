@@ -27,7 +27,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         title: Text("𝕴𝖓𝖘𝖙𝖆𝖌𝖗𝖆𝖒",
           style: TextStyle(
-            fontSize: 22
+            fontSize: 24,
+            color: Colors.black87,
           ),
         ),
         actions: <Widget>[
@@ -64,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return SizedBox(
       height: 56,
       child: BottomAppBar(
-        elevation: 8,
+        elevation: 4,
         shape: CircularNotchedRectangle(),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

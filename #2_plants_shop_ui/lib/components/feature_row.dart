@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../styles.dart';
+
 class FeatureRow extends StatelessWidget {
   final String feature;
   final IconData icon;
@@ -13,9 +15,15 @@ class FeatureRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: <Widget>[
-          Icon(icon, color: Color(0xff799271),),
-          SizedBox(width: 8,),
-          Text(feature, style: TextStyle(color: Colors.white, fontSize: 14,),),
+          Icon(icon, color: AppColors.sage, size: 22,),
+          SizedBox(width: 12,),
+          Expanded(
+            child: Text(feature,
+              style: AppText.body,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );

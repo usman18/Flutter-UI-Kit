@@ -3,6 +3,7 @@ import 'package:payments_app/provider/transactions_provider.dart';
 import 'dart:math';
 
 import 'model/transaction.dart';
+import 'styles.dart';
 
 void main() => runApp(PaymentsApp());
 
@@ -12,9 +13,13 @@ class PaymentsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.dark(useMaterial3: false).copyWith(
-        primaryColor: Color(0xff3A3A3A),
-        appBarTheme: AppBarTheme(backgroundColor: Color(0xff3A3A3A)),
+      // Same as ThemeData.dark(useMaterial3: false), plus the app font.
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        useMaterial3: false,
+        fontFamily: 'Manrope',
+        primaryColor: AppColors.surface,
+        appBarTheme: AppBarTheme(backgroundColor: AppColors.surface),
       ),
       debugShowCheckedModeBanner: false,
       home: HomePage(),
@@ -37,6 +42,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
+        toolbarHeight: 72,
         title: Padding(
           padding: const EdgeInsets.only(
             top: 12,
@@ -46,19 +52,19 @@ class _HomePageState extends State<HomePage> {
           ),
           child: Text(
             "Payments App",
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppText.screenTitle,
           ),
         ),
       ),
       body: SafeArea(
+        bottom: false,
         child: ListView(
+          // The last section pads itself for the home indicator.
+          padding: EdgeInsets.zero,
           children: <Widget>[
             _buildCardSection(),
             _buildSendMoneySection(context),
-            _buildTransactionsSection(),
+            _buildTransactionsSection(context),
           ],
         ),
       ),
@@ -68,21 +74,25 @@ class _HomePageState extends State<HomePage> {
   Widget _buildCardSection() {
     return Container(
       color: Theme.of(context).primaryColor,
-      child: Card(
-        color: Colors.transparent,
-        elevation: 4,
-        margin: EdgeInsets.symmetric(
-          horizontal: 24,
-          vertical: 16,
-        ),
-        child: Container(
+      child: Container(
+          margin: EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 16,
+          ),
           padding: EdgeInsets.all(
             24,
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(
-              8,
+              16,
             )),
+            boxShadow: [
+              BoxShadow(
+                color: Color(0xffC147EF).withValues(alpha: 0.28),
+                blurRadius: 24,
+                offset: Offset(0, 10),
+              ),
+            ],
             gradient: LinearGradient(
               colors: [
                 Color(0xffBC63F3),
@@ -99,33 +109,26 @@ class _HomePageState extends State<HomePage> {
             children: <Widget>[
               Text(
                 "BALANCE",
-                style: TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 2,
-                ),
+                style: AppText.cardOverline,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
                   vertical: 8,
                 ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: <Widget>[
                     Text(
                       "\$",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: AppText.currency,
                     ),
                     SizedBox(
-                      width: 2,
+                      width: 4,
                     ),
                     Text(
                       "14,530",
-                      style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: AppText.balance,
                     ),
                   ],
                 ),
@@ -135,23 +138,17 @@ class _HomePageState extends State<HomePage> {
               ),
               Text(
                 "CARD NUMBER",
-                style: TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 2,
-                ),
+                style: AppText.cardOverline,
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 8.0),
                 child: Text(
                   "1234 1234 1234 1234",
-                  style: TextStyle(
-                    fontSize: 16,
-                  ),
+                  style: AppText.cardNumber,
                 ),
               ),
             ],
           ),
-        ),
       ),
     );
   }
@@ -182,33 +179,25 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildTransactionsSection() {
+  Widget _buildTransactionsSection(BuildContext context) {
     return Container(
-      color: Color(0xff3A3A3A),
+      color: AppColors.surface,
+      // Extend the section under the home indicator instead of leaving a gap.
+      padding: EdgeInsets.only(bottom: 8 + MediaQuery.of(context).padding.bottom),
       child: Column(
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Text(
                   "LAST MOVEMENTS",
-                  style: TextStyle(
-                    letterSpacing: 2,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey[600],
-                  ),
+                  style: AppText.overline,
                 ),
                 Text(
                   "SEE MORE",
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey[600],
-                    letterSpacing: 2,
-                  ),
+                  style: AppText.overline,
                 ),
               ],
             ),
@@ -217,29 +206,16 @@ class _HomePageState extends State<HomePage> {
             itemBuilder: (_, position) {
               Transaction transaction = TransactionsProvider.transactions[position];
               return ListTile(
-                leading: CircleAvatar(
-                  radius: 25,
-                  backgroundColor: Color.fromARGB(
-                    _random.nextInt(256),
-                    _random.nextInt(256),
-                    _random.nextInt(256),
-                    _random.nextInt(256),
-                  ),
-                  child: Text(
-                    transaction.name.substring(0, 2).toUpperCase(),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                leading: _buildAvatar(transaction),
+                title: Text(transaction.name, style: AppText.listTitle),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(transaction.timestamp, style: AppText.listMeta),
                 ),
-                title: Text(transaction.name),
-                subtitle: Text(transaction.timestamp),
                 trailing: Text(
                   transaction.amount,
-                  style: TextStyle(
-                    fontSize: 20,
-                  ),
+                  style: AppText.amount,
                 ),
               );
             },
@@ -256,21 +232,16 @@ class _HomePageState extends State<HomePage> {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       color: Theme.of(context).primaryColor,
-      padding: EdgeInsets.all(24),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               "SEND MONEY",
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: Colors.grey[600],
-                letterSpacing: 2,
-              ),
+              style: AppText.overline,
             ),
           ),
           Row(
@@ -280,28 +251,19 @@ class _HomePageState extends State<HomePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
-                    CircleAvatar(
-                      radius: 25,
-                      backgroundColor: Color.fromARGB(
-                        _random.nextInt(256),
-                        _random.nextInt(256),
-                        _random.nextInt(256),
-                        _random.nextInt(256),
-                      ),
-                      child: Text(
-                        transaction.name.substring(0, 2).toUpperCase(),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                    _buildAvatar(transaction),
+                    SizedBox(
+                      height: 8,
                     ),
                     SizedBox(
-                      height: 4,
-                    ),
-                    Text(
-                      transaction.name,
-                      style: TextStyle(fontSize: 10),
+                      width: 64,
+                      child: Text(
+                        transaction.name,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.contactName,
+                      ),
                     ),
                   ],
                 ),
@@ -309,6 +271,24 @@ class _HomePageState extends State<HomePage> {
             }).toList(),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Initials avatar. Keeps the original random colours, but fully opaque and
+  /// at a fixed lightness so the white initials are always readable.
+  Widget _buildAvatar(Transaction transaction) {
+    return CircleAvatar(
+      radius: 25,
+      backgroundColor: HSLColor.fromAHSL(
+        1,
+        _random.nextDouble() * 360,
+        0.5,
+        0.38,
+      ).toColor(),
+      child: Text(
+        transaction.name.substring(0, 2).toUpperCase(),
+        style: AppText.initials,
       ),
     );
   }

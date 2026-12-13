@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tour_info_app/components/label.dart';
 import 'package:tour_info_app/components/transparent_button.dart';
+import 'package:tour_info_app/text_styles.dart';
 import 'package:tour_info_app/tours_provider.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
@@ -16,7 +17,11 @@ class TourApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: HomePage(),
-      theme: ThemeData.dark(useMaterial3: false),
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        useMaterial3: false,
+        fontFamily: kFontFamily,
+      ),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -47,10 +52,10 @@ class _HomePageState extends State<HomePage> {
         _buildBackground(),
         _buildGradient(),
         Positioned(top: MediaQuery.of(context).size.height * 0.45,
-          left: 20,
-          right: 20,child: _buildContentUI(),
+          left: 24,
+          right: 24,child: _buildContentUI(),
         ),
-        Positioned(bottom: 20,
+        Positioned(bottom: 24 + MediaQuery.of(context).padding.bottom,
           left: 40,
           right: 40,child: _buildControlButtons(),
         ),
@@ -88,20 +93,26 @@ class _HomePageState extends State<HomePage> {
       child: CachedNetworkImage(
         imageUrl: currentTour.coverPic,
         fit: BoxFit.cover,
-        placeholder: (context, url) => Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 64),
-            child: CircularProgressIndicator(),
-          ),
+        placeholder: (context, url) => _buildImagePlaceholder(Icons.landscape_rounded),
+        errorWidget: (context, url, error) => _buildImagePlaceholder(Icons.image_not_supported_outlined),
+      ),
+    );
+  }
+
+  // Soft tinted backdrop shown while the cover photo loads or if it fails.
+  Widget _buildImagePlaceholder(IconData icon) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xff2A3140), Color(0xff161A22)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
         ),
-        errorWidget: (context, url, error) => Padding(
-          padding: const EdgeInsets.only(top: 64),
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: Icon(Icons.error),
-          ),
-        ),
+      ),
+      alignment: Alignment(0, -0.4),
+      child: Icon(icon,
+        size: 64,
+        color: Colors.white.withValues(alpha: 0.18),
       ),
     );
   }
@@ -142,18 +153,15 @@ class _HomePageState extends State<HomePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(currentTour.tourName,
-          style: TextStyle(
-            fontSize: 42,
-            fontWeight: FontWeight.bold,
-          ),
+          style: kTourTitleStyle,
         ),
 
-        SizedBox(height: 4,),
+        SizedBox(height: 8,),
 
         Row(
           children: <Widget>[
             Padding(
-              padding: EdgeInsets.all(6),
+              padding: EdgeInsets.symmetric(vertical: 6),
               child: RatingBar.builder(
                 itemCount: 5,
                 rating: currentTour.rating,
@@ -167,16 +175,13 @@ class _HomePageState extends State<HomePage> {
             SizedBox(
               width: 8,
             ),
-            Text(currentTour.rating.toString(),
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600
-              ),
+            Text(currentTour.rating.toStringAsFixed(1),
+              style: kRatingStyle,
             ),
           ],
         ),
 
-        SizedBox(height: 12,),
+        SizedBox(height: 16,),
 
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

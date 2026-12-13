@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:music_player_app_ui/screens/song_details_screen.dart';
 import 'package:music_player_app_ui/songs_provider.dart';
+import 'components/cover_image.dart';
 import 'components/curved_card.dart';
 import 'components/song_item.dart';
 import 'constants.dart';
@@ -17,9 +18,15 @@ class MusicApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomeScreen(),
-      theme: ThemeData.dark(useMaterial3: false).copyWith(
+      theme: ThemeData(
+        useMaterial3: false,
+        brightness: Brightness.dark,
+        fontFamily: 'Urbanist',
         primaryColor: kPrimaryColor,
-        appBarTheme: AppBarTheme(backgroundColor: kPrimaryColor),
+        appBarTheme: AppBarTheme(
+          backgroundColor: kPrimaryColor,
+          titleTextStyle: kScreenTitleStyle.copyWith(fontFamily: 'Urbanist'),
+        ),
       ),
     );
   }
@@ -44,9 +51,6 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         title: Text(
           "Playlist",
-          style: TextStyle(
-            fontSize: 16,
-          ),
         ),
       ),
       body: ListView.builder(
@@ -94,14 +98,11 @@ class _HomeScreenState extends State<HomeScreen> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                ClipRRect(
+                CoverImage(
+                  url: song.artistCoverPic,
+                  height: 48,
+                  width: 48,
                   borderRadius: BorderRadius.only(topLeft: Radius.circular(12), bottomRight: Radius.circular(12),),
-                  child: Image.network(
-                    song.artistCoverPic,
-                    height: 45,
-                    width: 45,
-                    fit: BoxFit.fill,
-                  ),
                 ),
                 Expanded(
                   child: Padding(
@@ -111,16 +112,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(song.songName,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                          style: kSongTitleStyle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(height: 6,),
+                        SizedBox(height: 4,),
                         Text(song.album,
-                          style: TextStyle(
-                            fontSize: 12,
-                          ),
+                          style: kSongSubtitleStyle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: 6,),
                         RatingBar.builder(
@@ -173,7 +173,9 @@ class _HomeScreenState extends State<HomeScreen> {
       color: Color(0xff574954),
       topLeft: kBottomNavCornerRadius,
       bottomRight: kBottomNavCornerRadius,
-      child: Column(
+      child: SafeArea(
+        top: false,
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
@@ -217,6 +219,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ],
+      ),
       ),
     );
   }

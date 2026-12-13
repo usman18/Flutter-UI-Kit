@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:github_ui/constants.dart';
+import 'package:github_ui/ui/widgets/network_picture.dart';
 
 class NotificationWidget extends StatelessWidget {
 
@@ -24,39 +26,41 @@ class NotificationWidget extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    direction: Axis.vertical,
-                    spacing: 10,
+                  // Column (not a vertical Wrap) so long lines ellipsize instead of being clipped.
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(issue,
-                        style: TextStyle(
-                          color: Colors.grey.shade700,
-                          fontSize: 17,
-                        ),
+                        style: kMetaTextStyle.copyWith(fontSize: 14),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
+                      SizedBox(height: 6,),
                       Text(title,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: Colors.black,
-                        ),
+                        style: kSectionTextStyle.copyWith(fontSize: 15, color: Colors.black87),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
+                      SizedBox(height: 8,),
                       Row(
                         children: <Widget>[
-                          ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)),child: Image.network(profilePic,
+                          ClipRRect(borderRadius: BorderRadius.all(Radius.circular(6)),child: NetworkPicture(profilePic,
                             height: 24,
                             width: 24,
+                            iconSize: 14,
                           ),
                           ),
-                          SizedBox(width: 12,),
-                          Text(description, style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey.shade700
-                          ),)
+                          SizedBox(width: 8,),
+                          Expanded(
+                            child: Text(description,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: kTextStyle.copyWith(
+                                fontSize: 14,
+                                color: Colors.grey.shade700
+                              ),
+                            ),
+                          )
                         ],
                       ),
                     ],
@@ -64,10 +68,7 @@ class NotificationWidget extends StatelessWidget {
                 ),
               ),
               Text(timestamp,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey.shade500
-                ),
+                style: kMetaTextStyle.copyWith(fontFeatures: kTabularFigures),
               ),
             ],
           ),

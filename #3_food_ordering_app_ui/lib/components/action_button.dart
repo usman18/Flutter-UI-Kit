@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../styles.dart';
+
 class ActionButton extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
@@ -14,10 +16,11 @@ class ActionButton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.secondary,
-          borderRadius: BorderRadius.all(Radius.circular(10,))
+          borderRadius: BorderRadius.all(Radius.circular(AppRadius.button,)),
+          boxShadow: AppShadows.soft,
         ),
-        padding: EdgeInsets.all(8),
-        child: Icon(icon, color: iconColor,),
+        padding: EdgeInsets.all(10),
+        child: Icon(icon, color: iconColor, size: 24,),
       ),
     );
   }

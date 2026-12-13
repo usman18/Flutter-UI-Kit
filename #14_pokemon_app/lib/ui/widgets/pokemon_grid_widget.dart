@@ -1,13 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokemon_app/model/pokemon.dart';
+import 'package:pokemon_app/ui/widgets/pokemon_image.dart';
 
 import '../../constants.dart';
 
-const kTextStyle = TextStyle(
-  fontSize: 15,
-  color: Colors.white,
-);
 
 class PokemonGridWidget extends StatelessWidget {
   final Pokemon pokemon;
@@ -18,42 +14,46 @@ class PokemonGridWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-      elevation: 12,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+      // Soft blue-tinted shadow instead of the heavy elevation 12.
+      elevation: 4,
+      shadowColor: kPrimaryColor.withValues(alpha: 0.35),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(kCardRadius))),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Hero(
-            tag: pokemon.id,
-            child: CachedNetworkImage(
-              imageUrl: pokemon.img,
-              placeholder: (context, url) => Container(margin: EdgeInsets.all(24),child: LinearProgressIndicator(),
+          // Takes the space left above the info panel, so tall artwork can
+          // never push the card into an overflow.
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Hero(
+                tag: pokemon.id,
+                child: PokemonImage(pokemon.img, placeholderColor: kPrimaryColor.withValues(alpha: 0.3)),
               ),
-              errorWidget: (context, url, error) => Icon(Icons.error),
             ),
           ),
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(bottomLeft: Radius.circular(16), bottomRight: Radius.circular(16),
+              borderRadius: BorderRadius.only(bottomLeft: Radius.circular(kCardRadius), bottomRight: Radius.circular(kCardRadius),
               topRight: Radius.circular(24)
               ),
               color: kPrimaryColor,
             ),
-            child: Wrap(
-              spacing: 5,
-              direction: Axis.vertical,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(pokemon.name,
                   maxLines: 1,
-                  style: kTextStyle.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  overflow: TextOverflow.ellipsis,
+                  style: kNameTextStyle.copyWith(fontSize: 16, color: Colors.white),
                 ),
-                Text("Height ${pokemon.height}", style: kTextStyle,),
-                Text("Weight ${pokemon.weight}", style: kTextStyle,),
+                SizedBox(height: 6,),
+                Text("Height ${pokemon.height}", style: kMetaTextStyle.copyWith(color: Colors.white.withValues(alpha: 0.85)),),
+                SizedBox(height: 2,),
+                Text("Weight ${pokemon.weight}", style: kMetaTextStyle.copyWith(color: Colors.white.withValues(alpha: 0.85)),),
               ],
             ),
           )

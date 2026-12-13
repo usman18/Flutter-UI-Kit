@@ -6,7 +6,9 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Text("Not constructed for brevity"),
+      child: Text("Not constructed for brevity",
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey.shade600),
+      ),
     );
   }
 }

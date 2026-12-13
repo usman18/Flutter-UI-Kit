@@ -17,7 +17,7 @@ class RoundButton extends StatelessWidget {
       ),
       child: CircleAvatar(
         backgroundColor: Colors.grey.shade300,
-        foregroundColor: Colors.grey,
+        foregroundColor: Colors.grey.shade700,
         child: Icon(icon),
       ),
     );

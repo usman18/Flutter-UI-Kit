@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/providers/notification_provider.dart';
 import 'package:github_ui/ui/profile_screen.dart';
 import 'package:github_ui/ui/widgets/notification_widget.dart';
+import 'package:github_ui/ui/widgets/network_picture.dart';
 
 import '../constants.dart';
 
@@ -20,16 +21,12 @@ class NotificationsScreen extends StatelessWidget {
               onTap: () {
                 Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen()));
               },
-              child: CircleAvatar(
-                radius: 15,
-                backgroundImage: NetworkImage(kProfilePic),
+              child: ClipOval(
+                child: NetworkPicture(kProfilePic, width: 30, height: 30, iconSize: 16),
               ),
             ),
             SizedBox(width: 16,),
-            Text("Inbox", style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),),
+            Text("Inbox", style: kTitleTextStyle,),
           ],
         ),
         actionsIconTheme: IconThemeData(

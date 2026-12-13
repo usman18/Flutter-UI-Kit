@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:instagram_ui_redesign/model/post.dart';
 import 'package:instagram_ui_redesign/widgets/profile_pic.dart';
+import 'package:instagram_ui_redesign/widgets/network_picture.dart';
 
 import '../posts_provider.dart';
 
@@ -9,6 +10,12 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final metaStyle = textTheme.bodySmall?.copyWith(fontSize: 13);
+    final countStyle = textTheme.titleMedium?.copyWith(
+      fontSize: 17,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return CustomScrollView(
       slivers: <Widget>[
         SliverToBoxAdapter(
@@ -26,43 +33,46 @@ class ProfileScreen extends StatelessWidget {
                     SizedBox(
                       width: 24,
                     ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text("crazy_username", style: TextStyle(fontWeight: FontWeight.w600),),
-                        Text("Marvel | DC | \nRandom pics", style: TextStyle(fontSize: 13, color: Colors.grey.shade700),),
-                        Text("www.someurl.com", style: TextStyle(fontSize: 13, color: Colors.grey.shade700),),
-                      ],
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("crazy_username", style: textTheme.titleMedium?.copyWith(fontSize: 17),),
+                          SizedBox(height: 4,),
+                          Text("Marvel | DC | \nRandom pics", style: textTheme.bodyMedium?.copyWith(color: Colors.grey.shade700),),
+                          Text("www.someurl.com", style: textTheme.bodyMedium?.copyWith(color: Color(0xff5778DA), fontWeight: FontWeight.w500),),
+                        ],
+                      ),
                     )
                   ],
                 ),
                 SizedBox(height: 24,),
                 Divider(height: 1, ),
                 Padding(
-                  padding: const EdgeInsets.only(top: 26, bottom: 20),
+                  padding: const EdgeInsets.only(top: 24, bottom: 24),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: <Widget>[
                       Column(
                         children: <Widget>[
-                          Text("700", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),),
+                          Text("700", style: countStyle,),
                           SizedBox(height: 4,),
-                          Text("Posts", style: TextStyle(fontSize: 13, color: Colors.grey.shade700),),
+                          Text("Posts", style: metaStyle,),
                         ],
                       ),
                       Column(
                         children: <Widget>[
-                          Text("18m", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),),
+                          Text("18m", style: countStyle,),
                           SizedBox(height: 4,),
-                          Text("Followers", style: TextStyle(fontSize: 13, color: Colors.grey.shade700),),
+                          Text("Followers", style: metaStyle,),
                         ],
                       ),
                       Column(
                         children: <Widget>[
-                          Text("10", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15,),),
+                          Text("10", style: countStyle,),
                           SizedBox(height: 4,),
-                          Text("Following", style: TextStyle(fontSize: 13, color: Colors.grey.shade700),),
+                          Text("Following", style: metaStyle,),
                         ],
                       ),
                     ],
@@ -79,24 +89,21 @@ class ProfileScreen extends StatelessWidget {
             child: Row(
               children: <Widget>[
                 Expanded(
-                  child: Card(
-                    elevation: 4,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
-                    child: Container(
-                      height: 56,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                        gradient: LinearGradient(
-                          colors: [Color(0xff5778DA), Color(0xff8970D8)],
-                        ),
+                  child: Container(
+                    height: 52,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
+                      gradient: LinearGradient(
+                        colors: [Color(0xff5778DA), Color(0xff8970D8)],
                       ),
-                      child: Center(
-                        child: Text("FOLLOW",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      // Soft shadow tinted with the gradient instead of a grey Card elevation.
+                      boxShadow: [
+                        BoxShadow(color: Color(0xff5778DA).withValues(alpha: 0.3), blurRadius: 16, offset: Offset(0, 6)),
+                      ],
+                    ),
+                    child: Center(
+                      child: Text("FOLLOW",
+                        style: textTheme.labelLarge?.copyWith(color: Colors.white),
                       ),
                     ),
                   ),
@@ -110,12 +117,12 @@ class ProfileScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: SizedBox(
             height: 100,
-            child: ListView.builder(itemBuilder: (_, position) {
+            child: ListView.builder(itemBuilder: (context, position) {
               Post post = PostsProvider.posts[position];
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: SizedBox(
-                  width: 55,
+                  width: 60,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
@@ -124,9 +131,7 @@ class ProfileScreen extends StatelessWidget {
                       Text(post.username,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                        ),
+                        style: textTheme.bodySmall,
                       ),
                     ],
                   ),
@@ -141,17 +146,21 @@ class ProfileScreen extends StatelessWidget {
         ),
         SliverGrid(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4,
+            mainAxisSpacing: 2,
+            crossAxisSpacing: 2,
           ),
           delegate: SliverChildBuilderDelegate(
           (context, position) {
             Post post = PostsProvider.posts[position];
-            return Image.network(post.imageUrl,
-              fit: BoxFit.fill,
+            return NetworkPicture(post.imageUrl,
+              fit: BoxFit.cover,
             );
           },
             childCount: PostsProvider.posts.length,
           ),
         ),
+        // Room so the docked FAB doesn't cover the last row.
+        SliverToBoxAdapter(child: SizedBox(height: 32,)),
       ],
     );
   }

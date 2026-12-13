@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../styles.dart';
+
 class Label extends StatelessWidget {
   final String label;
   final Color color;
@@ -15,11 +17,9 @@ class Label extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.all(Radius.circular(20)),
       ),
-      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-      child: Text(label, style: TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-        ),
+      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+      child: Text(label,
+        style: AppText.chip,
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

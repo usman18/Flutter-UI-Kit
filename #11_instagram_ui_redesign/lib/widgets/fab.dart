@@ -9,16 +9,18 @@ class InstagramFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(56)),
-      ),
-      elevation: 8,
+    // Same 4px outer margin the old Card had, so it still sits in the notch.
+    return Padding(
+      padding: const EdgeInsets.all(4),
       child: Container(
         height: 56,
         width: 56,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
+          // Soft shadow tinted with the gradient instead of a grey elevation.
+          boxShadow: [
+            BoxShadow(color: Color(0xffC45471).withValues(alpha: 0.35), blurRadius: 16, offset: Offset(0, 6)),
+          ],
           gradient: LinearGradient(
             colors: [Color(0xffC45471), Color(0xffE77854),],
             begin: Alignment.topRight,

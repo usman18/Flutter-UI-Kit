@@ -2,6 +2,9 @@ import 'package:chat_app/model/chat.dart';
 import 'package:chat_app/model/message.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../components/profile_avatar.dart';
+import '../theme.dart';
+
 
 class ChatScreen extends StatelessWidget {
 
@@ -14,7 +17,9 @@ class ChatScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
       appBar: _buildAppBar(context),
-      body: ListView.builder(itemBuilder: (_, position){
+      body: ListView.builder(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        itemBuilder: (_, position){
         Message message = chat.messages[position % chat.messages.length];
 
         if (message.uid == "ME") {
@@ -46,8 +51,8 @@ class ChatScreen extends StatelessWidget {
         children: <Widget>[
           Stack(
             children: <Widget>[
-              CircleAvatar(
-                backgroundImage: NetworkImage(chat.profilePic),
+              ProfileAvatar(
+                url: chat.profilePic,
                 radius: 20,
               ),
               Positioned(
@@ -60,13 +65,12 @@ class ChatScreen extends StatelessWidget {
               )
             ],
           ),
-          SizedBox(width: 8,),
+          SizedBox(width: 12,),
           Expanded(
             child: Text(chat.userName,
               maxLines: 1,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
+              overflow: TextOverflow.ellipsis,
+              style: AppText.name.copyWith(fontSize: 17),
             ),
           ),
 
@@ -85,15 +89,13 @@ class ChatScreen extends StatelessWidget {
             color: Theme.of(context).colorScheme.secondary,
             borderRadius: BorderRadius.all(Radius.circular(20)),
           ),
-          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           constraints: BoxConstraints(
             maxWidth: MediaQuery.of(context).size.width * 0.65,
           ),
           child: Text(msg,
-            style: TextStyle(
-              fontSize: 15
-            ),
+            style: AppText.message,
           ),
         ),
       ],
@@ -110,15 +112,13 @@ class ChatScreen extends StatelessWidget {
             color: Color(0xff535875),
             borderRadius: BorderRadius.all(Radius.circular(20)),
           ),
-          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           constraints: BoxConstraints(
             maxWidth: MediaQuery.of(context).size.width * 0.65,
           ),
           child: Text(msg,
-            style: TextStyle(
-            fontSize: 15
-            ),
+            style: AppText.message,
           ),
         ),
       ],
@@ -128,8 +128,10 @@ class ChatScreen extends StatelessWidget {
   
   
   Widget _buildBottomNavigationBar(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(left: 10, right: 10, bottom: 18, top: 12),
+    return SafeArea(
+      top: false,
+      child: Container(
+      margin: EdgeInsets.only(left: 12, right: 12, bottom: 16, top: 12),
       padding: EdgeInsets.only(left: 16),
       decoration: BoxDecoration(
         color: Color(0xff313244),
@@ -141,12 +143,13 @@ class ChatScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(left: 8),
               child: TextField(
+                style: AppText.message,
+                cursorColor: AppColors.accent,
                 decoration: InputDecoration(
-                  labelText: 'Type your message',
-                  labelStyle: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 12,
-                  )
+                  hintText: 'Type your message',
+                  hintStyle: AppText.message.copyWith(color: AppColors.mutedText),
+                  border: InputBorder.none,
+                  isDense: true,
                 ),
               ),
             ),
@@ -162,6 +165,7 @@ class ChatScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(2.0),
             child: FloatingActionButton(onPressed: (){},
+              elevation: 2,
               backgroundColor: Theme.of(context).colorScheme.secondary,
               child: Icon(Icons.send,
                 color: Colors.white,
@@ -169,6 +173,7 @@ class ChatScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

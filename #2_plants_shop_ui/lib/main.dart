@@ -3,6 +3,7 @@ import 'package:plants_shop_ui/components/feature_row.dart';
 
 import 'components/label.dart';
 import 'components/size_card.dart';
+import 'styles.dart';
 
 void main() => runApp(PlantsApp());
 
@@ -16,8 +17,9 @@ class PlantsApp extends StatelessWidget {
       home: PlantScreen(),
       theme: ThemeData(
         useMaterial3: false,
-        primaryColor: Color(0xff0A2129),
-        primaryColorDark: Color(0xff0A2129),
+        fontFamily: 'Outfit',
+        primaryColor: AppColors.background,
+        primaryColorDark: AppColors.background,
       ),
     );
   }
@@ -26,7 +28,8 @@ class PlantsApp extends StatelessWidget {
 class PlantScreen extends StatelessWidget {
   const PlantScreen({super.key});
 
-
+  static const String _plantImageUrl =
+      "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fyucca-palm-tree-pot-young-plant-many-green-leaves-black-background-56128357.jpg&f=1&nofb=1";
 
   @override
   Widget build(BuildContext context) {
@@ -40,98 +43,124 @@ class PlantScreen extends StatelessWidget {
                 color: Theme.of(context).primaryColor,
                 borderRadius: BorderRadius.only(bottomLeft: Radius.circular(56), bottomRight: Radius.circular(56)),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Text("Rubber Tree", style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 26,
-                              fontWeight: FontWeight.w600,
-                            ),),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16,),
-                              child: Text("Robust and dramatic, with glossy leaves",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Text("Rubber Tree",
+                                  textAlign: TextAlign.center,
+                                  style: AppText.screenTitle,
                                 ),
                               ),
-                            ),
-                            SizedBox(height: 12,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                SizedBox(width: 20,),
-                                Expanded(child: Label(label : "Easy to grow", color: Colors.green,)),
-                                Expanded(child: Label(label : "Air cleaner", color: Colors.blue,)),
-                              ],
-                            ),
-                            SizedBox(height: 30,),
-                            _buildFeaturesSection(),
-                            SizedBox(height: 20,),
-                          ],
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12,),
+                                child: Text("Robust and dramatic, with glossy leaves",
+                                  textAlign: TextAlign.center,
+                                  style: AppText.subtitle,
+                                ),
+                              ),
+                              SizedBox(height: 12,),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: <Widget>[
+                                    Expanded(child: Label(label : "Easy to grow", color: Colors.green,)),
+                                    Expanded(child: Label(label : "Air cleaner", color: Colors.blue,)),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 32,),
+                              _buildFeaturesSection(),
+                              SizedBox(height: 16,),
+                            ],
+                          ),
                         ),
-                      ),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          border: Border.all(color: Colors.white, width: 1),
-                          borderRadius: BorderRadius.all(Radius.circular(12),),
-                        ),
-                        margin: EdgeInsets.all(20),
-                        height: 300,
-                        width: 120,
-                        child: Image.network("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fyucca-palm-tree-pot-young-plant-many-green-leaves-black-background-56128357.jpg&f=1&nofb=1"),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16,),
-                    child: Text("Sizes Available",
-                      style: TextStyle(color: Colors.white,
-                        fontSize: 20, fontWeight: FontWeight.w600,
+                        _buildPlantImage(),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16,),
+                      child: Text("Sizes Available", style: AppText.sectionHeader),
+                    ),
+                    SizedBox(height: 16,),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Row(
+                        children: <Widget>[
+                          SizeCard(size: "10''",),
+                          SizeCard(size: "15''",),
+                          SizeCard(size: "20''",),
+                        ],
                       ),
                     ),
-                  ),
-                  SizedBox(height: 20,),
-                  Row(
-                    children: <Widget>[
-                      SizeCard(size: "10''",),
-                      SizeCard(size: "15''",),
-                      SizeCard(size: "20''",),
-                    ],
-                  )
-                ],
+                  ],
+                ),
               ),
             ),),
-          Expanded(child: _buildBottomButton(),),
+          Expanded(child: SafeArea(top: false, child: _buildBottomButton()),),
         ],
       )
     );
   }
 
+  Widget _buildPlantImage() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black,
+        border: Border.all(color: Colors.white, width: 1),
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.card),),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 24, offset: Offset(0, 8)),
+        ],
+      ),
+      margin: EdgeInsets.all(16),
+      height: 300,
+      width: 120,
+      child: ClipRRect(
+        borderRadius: BorderRadius.all(Radius.circular(AppRadius.card - 1)),
+        child: Image.network(
+          _plantImageUrl,
+          webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+          loadingBuilder: (context, child, progress) =>
+              progress == null ? child : _imagePlaceholder(loading: true),
+          errorBuilder: (context, error, stackTrace) => _imagePlaceholder(),
+        ),
+      ),
+    );
+  }
+
+  Widget _imagePlaceholder({bool loading = false}) {
+    return Container(
+      color: AppColors.surface,
+      alignment: Alignment.center,
+      child: loading
+          ? SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.sage),
+            )
+          : Icon(Icons.local_florist_outlined, color: AppColors.sage, size: 32),
+    );
+  }
 
   Widget _buildBottomButton() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Text("Add to Cart - ", style: TextStyle(
-          color: Color(0xff0A2129),
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-        ),),
-        Text("\$55", style: TextStyle(
-          color: Color(0xff799271),
-          fontSize: 22,
-        ),),
+        Text("Add to Cart - ", style: AppText.cta),
+        Text("\$55", style: AppText.price),
       ],
     );
   }
@@ -139,16 +168,16 @@ class PlantScreen extends StatelessWidget {
   Widget _buildFeaturesSection() {
 
     return Container(
-      padding: EdgeInsets.all(24),
+      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
-        color: Color(0xff11323B),
-        borderRadius: BorderRadius.only(bottomRight: Radius.circular(18), topRight: Radius.circular(18),),
+        color: AppColors.surface,
+        borderRadius: BorderRadius.only(bottomRight: Radius.circular(AppRadius.card), topRight: Radius.circular(AppRadius.card),),
       ),
       child: Column(
         children: <Widget>[
           FeatureRow(icon: Icons.pin_drop, feature: "Every 7 days",),
           FeatureRow(icon: Icons.wb_sunny, feature: "Needs sun",),
-          FeatureRow(icon: Icons.toys, feature: "Minimum of 1C",),
+          FeatureRow(icon: Icons.thermostat, feature: "Minimum of 1C",),
         ],
       ),
     );
@@ -157,6 +186,3 @@ class PlantScreen extends StatelessWidget {
 
 
 }
-
-
-

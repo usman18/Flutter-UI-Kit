@@ -3,6 +3,8 @@ import 'package:chat_app/chats_provider.dart';
 import 'package:chat_app/model/chat.dart';
 import 'package:chat_app/pages/chat_screen.dart';
 import 'package:chat_app/pictures_provider.dart';
+import 'package:chat_app/components/profile_avatar.dart';
+import 'package:chat_app/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ChatsScreen extends StatelessWidget {
@@ -18,16 +20,17 @@ class ChatsScreen extends StatelessWidget {
           SliverAppBar(
             title: Text(
               "Chats",
-              style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.bold),
+              style: AppText.screenTitle,
             ),
             floating: true,
+            elevation: 0,
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 4),
               child: Text(
                 "Stories",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: AppText.section,
               ),
             ),
           ),
@@ -38,23 +41,24 @@ class ChatsScreen extends StatelessWidget {
                 itemBuilder: (_, position) {
                   return Container(
                     margin: EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.white, width: 0.5),
-                      borderRadius: BorderRadius.circular(8),
+                    foregroundDecoration: BoxDecoration(
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: 1),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(12),
                       child: CachedNetworkImage(
                         imageUrl: ProfilePicturesProvider.pics[position],
-                        placeholder: (context, url) => Container(color: Colors.transparent,
-                          height: 180,
-                          width: 100,
-                          child: Center(child: CircularProgressIndicator()),
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => _buildStoryPlaceholder(
+                          SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white.withValues(alpha: 0.4)),
+                          ),
                         ),
-                        errorWidget: (context, url, error) => SizedBox(
-                          height: 180,
-                          width: 100,
-                          child: Center(child: Icon(Icons.error)),
+                        errorWidget: (context, url, error) => _buildStoryPlaceholder(
+                          Icon(Icons.image_outlined, color: Colors.white.withValues(alpha: 0.3)),
                         ),
                       )
                     ),
@@ -68,10 +72,10 @@ class ChatsScreen extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 8),
               child: Text(
                 "Messages",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: AppText.section,
               ),
             ),
           ),
@@ -87,14 +91,14 @@ class ChatsScreen extends StatelessWidget {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => ChatScreen(chat)));
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    padding: const EdgeInsets.only(left: 16, right: 16, top: 8),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Stack(
                           children: <Widget>[
-                            CircleAvatar(
-                              backgroundImage: NetworkImage(profilePic),
+                            ProfileAvatar(
+                              url: profilePic,
                               radius: 25,
                             ),
                             Positioned(
@@ -108,7 +112,7 @@ class ChatsScreen extends StatelessWidget {
                           ],
                         ),
                         SizedBox(
-                          width: 20,
+                          width: 16,
                         ),
                         Expanded(
                           child: Column(
@@ -120,38 +124,42 @@ class ChatsScreen extends StatelessWidget {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: <Widget>[
-                                        Text(chat.userName),
+                                        Text(chat.userName,
+                                          style: AppText.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                         SizedBox(
                                           height: 4,
                                         ),
                                         Text(
                                           chat.messages.last.message,
-                                          style: TextStyle(color: Colors.grey, fontSize: 13),
+                                          style: AppText.meta,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ],
                                     ),
                                   ),
+                                  SizedBox(width: 8,),
                                   Column(
                                     children: <Widget>[
                                       Text(
                                         chat.timestamp,
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          color: Colors.grey,
-                                        ),
+                                        style: AppText.time,
                                       ),
                                       SizedBox(
                                         height: 4,
                                       ),
                                       chat.unreadMessages == 0
-                                          ? Text("")
+                                          ? SizedBox(height: 16,)
                                           : CircleAvatar(
-                                              backgroundColor: Color(0xff2489FF),
+                                              backgroundColor: AppColors.accent,
                                               radius: 8,
                                               foregroundColor: Colors.white,
                                               child: Text(
                                                 "${chat.unreadMessages}",
-                                                style: TextStyle(fontSize: 10),
+                                                style: AppText.badge,
                                               ),
                                             ),
                                     ],
@@ -162,7 +170,7 @@ class ChatsScreen extends StatelessWidget {
                                 height: 4,
                               ),
                               Divider(
-                                color: Colors.grey,
+                                color: Colors.white.withValues(alpha: 0.12),
                                 thickness: 0.5,
                               )
                             ],
@@ -178,6 +186,15 @@ class ChatsScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildStoryPlaceholder(Widget child) {
+    return Container(
+      width: 110,
+      color: AppColors.placeholder,
+      alignment: Alignment.center,
+      child: child,
     );
   }
 }

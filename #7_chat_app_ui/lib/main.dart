@@ -1,6 +1,8 @@
 import 'package:chat_app/pages/chats_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'theme.dart';
+
 void main() => runApp(ChatApp());
 
 class ChatApp extends StatelessWidget {
@@ -9,10 +11,7 @@ class ChatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.dark(useMaterial3: false).copyWith(
-        primaryColor: Color(0xff22232A), colorScheme: ThemeData.dark(useMaterial3: false).colorScheme.copyWith(primary: Color(0xff2489FF), secondary: Color(0xff2489FF)),
-        appBarTheme: AppBarTheme(backgroundColor: Color(0xff22232A)),
-      ),
+      theme: buildAppTheme(),
       home: HomePage(),
       debugShowCheckedModeBanner: false,
     );
@@ -44,9 +43,11 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildBottomNavigationBar() {
     return Container(
-      padding: EdgeInsets.only(left: 16, right: 16, top: 18, bottom: 18),
+      padding: EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 16),
       color: Color(0xff313340),
-      child: Row(
+      child: SafeArea(
+        top: false,
+        child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: <Widget>[
           Icon(Icons.comment,),
@@ -57,6 +58,7 @@ class _HomePageState extends State<HomePage> {
             color: Colors.grey,
           ),
         ],
+      ),
       ),
     );
   }

@@ -14,20 +14,29 @@ class AppointmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+      child: Container(
         margin: EdgeInsets.symmetric(horizontal: padding),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(kCardRadius)),
+          boxShadow: softShadow(opacity: 0.06),
+        ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
           child: Row(
             children: <Widget>[
               Stack(
                 children: <Widget>[
                   CircleAvatar(
-                    radius: 25,
+                    radius: 24,
                     backgroundColor: kBlueColor,
                     foregroundColor: Colors.white,
                     child: Text(name.substring(0, 2).toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                      ),
                     ),
                   ),
 
@@ -52,24 +61,25 @@ class AppointmentCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: kIndigoDark,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: kNameStyle,
                     ),
                     SizedBox(height: 4,),
                     Text(dateTime,
-                      style: TextStyle(
-                        color: kIndigoLight,
-                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: kMetaStyle,
                     ),
                   ],
                 ),
               ),
 
-              Icon(Icons.more_vert,
-                color: kIndigoDark,
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(Icons.more_vert,
+                  color: kIndigoDark,
+                ),
               ),
             ],
           ),
@@ -78,4 +88,3 @@ class AppointmentCard extends StatelessWidget {
     );
   }
 }
-

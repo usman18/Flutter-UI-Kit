@@ -15,7 +15,7 @@ class FeedScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: SizedBox(
             height: 100,
-            child: ListView.builder(itemBuilder: (_, position) {
+            child: ListView.builder(itemBuilder: (context, position) {
               Post post = PostsProvider.posts[position];
               return Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -29,9 +29,7 @@ class FeedScreen extends StatelessWidget {
                       Text(post.username,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),
@@ -45,7 +43,7 @@ class FeedScreen extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(
-          child: Divider(height: 4,),
+          child: Divider(height: 8,),
         ),
         SliverList(delegate: SliverChildBuilderDelegate((_, position) {
           Post post = PostsProvider.posts[position];
@@ -53,6 +51,8 @@ class FeedScreen extends StatelessWidget {
         },
           childCount: 10,
         ),),
+        // Room so the docked FAB doesn't cover the last post.
+        SliverToBoxAdapter(child: SizedBox(height: 32,)),
       ],
     );
   }

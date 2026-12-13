@@ -3,14 +3,7 @@ import 'package:whatsapp_ui_redesign/ui/components/tab.dart';
 import 'package:whatsapp_ui_redesign/ui/pages/calls_screen.dart';
 import 'package:whatsapp_ui_redesign/ui/pages/chats_screen.dart';
 import 'package:whatsapp_ui_redesign/ui/pages/status_screen.dart';
-
-var activeTabTextStyle = TextStyle(
-  fontSize: 16,
-);
-
-var inactiveTabTextStyle = TextStyle(
-  fontSize: 13,
-);
+import 'package:whatsapp_ui_redesign/ui/styles.dart';
 
 
 
@@ -50,9 +43,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         title: Text("Whatsapp",
         ),
         bottom: TabBar(
-          labelStyle: activeTabTextStyle,
+          labelStyle: kActiveTabTextStyle,
           labelColor: Colors.black,
-          unselectedLabelStyle: inactiveTabTextStyle,
+          unselectedLabelStyle: kInactiveTabTextStyle,
           unselectedLabelColor: Colors.blueGrey,
           tabs: [
             TabWidget(label: "Status", unreadCount: 0,),
@@ -82,42 +75,48 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Widget _buildBottomNavigationBar() {
     return BottomAppBar(
       notchMargin: 6,
-      elevation: 16,
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: 0.4),
       shape: CircularNotchedRectangle(),
       child: SizedBox(
         height: 56,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(Icons.photo_camera,
-                  color: Colors.grey,
-                ),
-                Text("Add story",
-                  style: TextStyle(
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
-            ),
-            InkWell(
-              onTap: () {
-                _showBottomSheet(context);
-              },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Icon(Icons.menu,
-                    color: Colors.grey,
+                  Icon(Icons.photo_camera,
+                    color: kNavLabelStyle.color,
                   ),
-                  Text("Menu",
-                    style: TextStyle(
-                      color: Colors.grey,
-                    ),
+                  SizedBox(height: 2,),
+                  Text("Add story",
+                    style: kNavLabelStyle,
                   ),
                 ],
+              ),
+            ),
+            InkWell(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
+              onTap: () {
+                _showBottomSheet(context);
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Icon(Icons.menu,
+                      color: kNavLabelStyle.color,
+                    ),
+                    SizedBox(height: 2,),
+                    Text("Menu",
+                      style: kNavLabelStyle,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -131,26 +130,33 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     _key.currentState?.showBottomSheet((context) {
       return ListView(
         shrinkWrap: true,
+        padding: EdgeInsets.symmetric(vertical: 8),
         children: <Widget>[
           ListTile(
             leading: Icon(Icons.person_pin, color: Colors.blueGrey,),
-            title: Text("My Profile", style: TextStyle(color: Colors.blueGrey),),
+            title: Text("My Profile", style: kMenuItemStyle,),
           ),
           ListTile(
             leading: Icon(Icons.chat, color: Colors.blueGrey,),
-            title: Text("New Chat", style: TextStyle(color: Colors.blueGrey),),
+            title: Text("New Chat", style: kMenuItemStyle,),
           ),
           ListTile(
             leading: Icon(Icons.group, color: Colors.blueGrey,),
-            title: Text("New Group Chat", style: TextStyle(color: Colors.blueGrey),),
+            title: Text("New Group Chat", style: kMenuItemStyle,),
           ),
           ListTile(
             leading: Icon(Icons.star, color: Colors.blueGrey,),
-            title: Text("Starred Messages", style: TextStyle(color: Colors.blueGrey),),
+            title: Text("Starred Messages", style: kMenuItemStyle,),
           ),
         ],
       );
-    });
+    },
+      elevation: 8,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      clipBehavior: Clip.antiAlias,
+    );
 
   }
 

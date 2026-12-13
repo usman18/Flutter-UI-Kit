@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../theme.dart';
+
 class HelpPage extends StatelessWidget {
   const HelpPage({super.key});
 
@@ -19,7 +21,7 @@ class HelpPage extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: EdgeInsets.all(16),
-              margin: EdgeInsets.all(16),
+              margin: EdgeInsets.fromLTRB(16, 16, 16, 8),
               height: MediaQuery.of(context).size.width * 0.7,
               width: MediaQuery.of(context).size.width * 0.7,
               decoration: BoxDecoration(
@@ -36,45 +38,44 @@ class HelpPage extends StatelessWidget {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
               child: Text("How can we help you?",
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                fontSize: 22, fontWeight: FontWeight.w600
-              ),),
+                style: AppText.display.copyWith(fontSize: 22, letterSpacing: -0.4),
+              ),
             ),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Text("It looks like you are experiencing problems with out sign up process. We are here to help so please get in touch with us",
-                style: TextStyle(
-                  fontSize: 16,
+                style: AppText.body.copyWith(
+                  color: Colors.white.withValues(alpha: 0.75),
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
 
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
               child: Row(
                 children: <Widget>[
                   Expanded(
                     child: Container(
-                      margin: EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-                      padding: EdgeInsets.all(32),
+                      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                      padding: EdgeInsets.symmetric(vertical: 32, horizontal: 16),
                       decoration: BoxDecoration(
-                        color: Color(0xff2D294A),
-                        borderRadius: BorderRadius.all(Radius.circular(20),),
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.all(Radius.circular(24),),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: <Widget>[
                           Icon(Icons.chat, color: Colors.indigo,
-                            size: 50,
+                            size: 48,
                           ),
-                          SizedBox(height: 25,),
-                          Text("Chat to us"),
+                          SizedBox(height: 24,),
+                          Text("Chat to us", style: AppText.label, textAlign: TextAlign.center,),
                         ],
                       ),
                     ),
@@ -82,21 +83,21 @@ class HelpPage extends StatelessWidget {
 
                   Expanded(
                     child: Container(
-                      margin: EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-                      padding: EdgeInsets.all(32),
+                      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                      padding: EdgeInsets.symmetric(vertical: 32, horizontal: 16),
                       decoration: BoxDecoration(
-                        color: Color(0xff2D294A),
-                        borderRadius: BorderRadius.all(Radius.circular(20),),
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.all(Radius.circular(24),),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: <Widget>[
                           Icon(Icons.email, color: Colors.deepPurple,
-                            size: 50,
+                            size: 48,
                           ),
-                          SizedBox(height: 25,),
-                          Text("Email Us"),
+                          SizedBox(height: 24,),
+                          Text("Email Us", style: AppText.label, textAlign: TextAlign.center,),
                         ],
                       ),
                     ),

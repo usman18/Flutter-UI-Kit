@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tour_info_app/text_styles.dart';
 
 class Label extends StatelessWidget {
   final String title;
@@ -12,20 +13,18 @@ class Label extends StatelessWidget {
     return Column(
       children: <Widget>[
         Text(title,
-          style: TextStyle(
-            fontSize: 26
-          ),
+          style: kStatValueStyle,
         ),
+        SizedBox(height: 4,),
         Row(
           children: <Widget>[
             Icon(icon,
-              size: 15,
+              size: 14,
+              color: Colors.white70,
             ),
             SizedBox(width: 4,),
             Text(subTitle,
-              style: TextStyle(
-                fontSize: 12,
-              ),
+              style: kStatLabelStyle,
             )
           ],
         )
@@ -33,4 +32,3 @@ class Label extends StatelessWidget {
     );
   }
 }
-

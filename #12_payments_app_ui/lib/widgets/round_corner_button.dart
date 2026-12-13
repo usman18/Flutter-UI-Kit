@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants.dart';
+
 class RoundCornerButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
@@ -8,19 +10,19 @@ class RoundCornerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 6, horizontal: 18),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
-          color: Colors.grey.shade300
-        ),
-        child: Text(text,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: Colors.grey.shade600,
+    // Material + InkWell share the pill shape so the ripple stays inside it.
+    return Material(
+      color: Colors.grey.shade200,
+      borderRadius: BorderRadius.all(Radius.circular(kCornerRadius)),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.all(Radius.circular(kCornerRadius)),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          child: Text(text,
+            style: kLabelTextStyle.copyWith(
+              color: Colors.grey.shade700,
+            ),
           ),
         ),
       ),

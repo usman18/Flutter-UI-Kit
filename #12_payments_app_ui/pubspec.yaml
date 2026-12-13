@@ -62,8 +62,10 @@ flutter:
   fonts:
     - family: Gilroy
       fonts:
-        - asset: fonts/Gilroy-ExtraBold.otf
         - asset: fonts/Gilroy-Light.otf
+          weight: 300
+        - asset: fonts/Gilroy-ExtraBold.otf
+          weight: 800
   #         style: italic
   #   - family: Trajan Pro
   #     fonts:

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:food_ordering_app_ui/components/action_button.dart';
 import 'package:food_ordering_app_ui/model/food_item.dart';
+import 'package:food_ordering_app_ui/styles.dart';
 
 class FoodItemPage extends StatelessWidget {
   
@@ -30,44 +31,42 @@ class FoodItemPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Container(
+        SizedBox(
           height: MediaQuery.of(context).size.height * 0.35,
-          decoration: BoxDecoration(
-            image: DecorationImage(image: NetworkImage(foodItem.imageUrl,),
-              fit: BoxFit.fill,
-            ),
-          ),
+          width: double.infinity,
+          child: FoodImage(url: foodItem.imageUrl),
         ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(24,),
+          child: SingleChildScrollView(
+            // Leave room for the floating bottom bar.
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 112),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Expanded(child: Text(foodItem.itemName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600,),)),
+                    Expanded(child: Text(foodItem.itemName, style: AppText.itemTitle,)),
 
-                    Icon(Icons.watch_later, color: Colors.green, size: 18,),
-                    SizedBox(width: 2,),
-                    Text(foodItem.estimatedTime, style: TextStyle(color: Colors.green, fontSize: 14,),),
+                    Icon(Icons.watch_later, color: AppColors.time, size: 18,),
+                    SizedBox(width: 4,),
+                    Text(foodItem.estimatedTime, style: AppText.meta.copyWith(color: AppColors.time, fontSize: 13),),
 
-                    SizedBox(width: 8,),
+                    SizedBox(width: 12,),
 
-                    Icon(Icons.star_border, color: Colors.red, size: 18,),
-                    SizedBox(width: 2,),
-                    Text(foodItem.rating, style: TextStyle(color: Colors.red, fontSize: 14,),),
+                    Icon(Icons.star_border, color: AppColors.rating, size: 18,),
+                    SizedBox(width: 4,),
+                    Text(foodItem.rating, style: AppText.meta.copyWith(color: AppColors.rating, fontSize: 13),),
 
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20,),
-                  child: Text("${foodItem.price}\$", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,),),
+                  padding: const EdgeInsets.symmetric(vertical: 16,),
+                  child: Text("${foodItem.price}\$", style: AppText.priceLarge,),
                 ),
 
                 Text("Some random text picked from somewhere just to get plenty of text, so please ignore what follows next. This application makes it possible using the convenient interface not only to order an interesting dish for yourself, but also to pay for the entire order with the ability to leave a tip to the waiter.",
-                  style: TextStyle(color: Colors.black, fontSize: 14, wordSpacing: 5),
+                  style: AppText.body,
                 )
 
               ],
@@ -85,7 +84,7 @@ class FoodItemPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          ActionButton(icon: Icons.arrow_back_ios, onTap: () => Navigator.pop(context),),
+          ActionButton(icon: Icons.arrow_back_ios_new, onTap: () => Navigator.pop(context),),
           ActionButton(icon: Icons.add_shopping_cart,),
         ],
       ),
@@ -96,35 +95,36 @@ class FoodItemPage extends StatelessWidget {
   Widget _buildBottomBar(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12,),
+      child: SizedBox(
+        height: 56,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Container(
+              width: 56,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(AppRadius.button)),
+                boxShadow: AppShadows.soft,
+              ),
               child: Icon(Icons.favorite_border, color: Theme.of(context).colorScheme.secondary,),
             ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16,),
+            SizedBox(width: 16),
+            Expanded(
               child: ElevatedButton(onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.all(16,),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8,))),
+                  padding: EdgeInsets.symmetric(horizontal: 16,),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.button,))),
                   backgroundColor: Theme.of(context).colorScheme.secondary,
                   foregroundColor: Colors.white,
-                  elevation: 2,
+                  elevation: 0,
                   minimumSize: Size(88, 36),
                 ),
-                child: Text("Add to Cart", style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white,
-                ),),
+                child: Text("Add to Cart", style: AppText.button,),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -132,5 +132,3 @@ class FoodItemPage extends StatelessWidget {
 
 
 }
-
-

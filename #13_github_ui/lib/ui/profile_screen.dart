@@ -2,10 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:github_ui/constants.dart';
 import 'package:github_ui/providers/repository_provider.dart';
 import 'package:github_ui/ui/widgets/repository_widget.dart';
-
-const kTextStyle = TextStyle(
-  fontSize: 16,
-);
+import 'package:github_ui/ui/widgets/network_picture.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -20,7 +17,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final String homeImage =
       "https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Ficons.iconarchive.com%2Ficons%2Fgoogle%2Fnoto-emoji-travel-places%2F1024%2F42486-house-icon.png&f=1&nofb=1";
 
-  final String bio = "Flutter & Android Developper | Writer(Android) | Open Source | Freelancer | UI & UX Enthusiast";
+  final String bio = "Flutter & Android Developer | Writer(Android) | Open Source | Freelancer | UI & UX Enthusiast";
 
   String twitterUrl = "https://twitter.com/khan_usman_18";
 
@@ -64,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   borderRadius: BorderRadius.all(
                     Radius.circular(8),
                   ),
-                  child: Image.network(
+                  child: NetworkPicture(
                     profilePic,
                     height: 60,
                     width: 60,
@@ -73,22 +70,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SizedBox(
                   width: 16,
                 ),
-                SizedBox(
-                  height: 60,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: <Widget>[
-                      Text(
-                        "Usman Khan",
-                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                      ),
-                      Text(
-                        "usman18",
-                        style: kTextStyle.copyWith(color: Colors.grey.shade700),
-                      ),
-                    ],
+                Expanded(
+                  child: SizedBox(
+                    height: 60,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          "Usman Khan",
+                          style: kTitleTextStyle.copyWith(fontSize: 22, letterSpacing: -0.5),
+                        ),
+                        SizedBox(height: 2,),
+                        Text(
+                          "usman18",
+                          style: kTextStyle.copyWith(color: Colors.grey.shade600),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -103,17 +103,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             child: Row(
               children: <Widget>[
-                Image.network(
+                NetworkPicture(
                   homeImage,
-                  height: 30,
-                  width: 30,
+                  height: 28,
+                  width: 28,
+                  fit: BoxFit.contain,
+                  iconSize: 16,
                 ),
                 SizedBox(
                   width: 16,
                 ),
                 Text(
                   "Working from home",
-                  style: kTextStyle,
+                  style: kTextStyle.copyWith(fontWeight: FontWeight.w500),
                 )
               ],
             ),
@@ -122,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
               bio,
-              style: kTextStyle,
+              style: kTextStyle.copyWith(height: 1.45),
             ),
           ),
           Column(
@@ -158,9 +160,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     SizedBox(
                       width: 8,
                     ),
-                    Text(
-                      twitterUrl,
-                      style: kTextStyle.copyWith(fontWeight: FontWeight.w500),
+                    Flexible(
+                      child: Text(
+                        twitterUrl,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: kTextStyle.copyWith(fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ],
                 ),
@@ -178,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     Text(
                       "80 followers",
-                      style: kTextStyle,
+                      style: kTextStyle.copyWith(fontFeatures: kTabularFigures),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -189,7 +195,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     Text(
                       "0 following",
-                      style: kTextStyle,
+                      style: kTextStyle.copyWith(fontFeatures: kTabularFigures),
                     ),
                   ],
                 ),
@@ -220,7 +226,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               Text(
                 "Pinned",
-                style: kTextStyle.copyWith(fontWeight: FontWeight.w500),
+                style: kSectionTextStyle,
               ),
             ],
           ),
@@ -274,23 +280,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: <Widget>[
         ListTile(
           title: Text("Repositories", style: kTextStyle,),
-          trailing: Text("39", style: kTextStyle.copyWith(color: Colors.grey.shade600),),
+          trailing: Text("39", style: kTextStyle.copyWith(color: Colors.grey.shade600, fontWeight: FontWeight.w500, fontFeatures: kTabularFigures),),
         ),
         Divider(),
         ListTile(
-          title: Text("Organiations", style: kTextStyle,),
-          trailing: Text("0", style: kTextStyle.copyWith(color: Colors.grey.shade600),),
+          title: Text("Organizations", style: kTextStyle,),
+          trailing: Text("0", style: kTextStyle.copyWith(color: Colors.grey.shade600, fontWeight: FontWeight.w500, fontFeatures: kTabularFigures),),
         ),
         Divider(),
 
         ListTile(
           title: Text("Starred", style: kTextStyle,),
-          trailing: Text("75", style: kTextStyle.copyWith(color: Colors.grey.shade600),),
+          trailing: Text("75", style: kTextStyle.copyWith(color: Colors.grey.shade600, fontWeight: FontWeight.w500, fontFeatures: kTabularFigures),),
         ),
         Divider(),
         ListTile(
           title: Text("Following", style: kTextStyle,),
-          trailing: Text("0", style: kTextStyle.copyWith(color: Colors.grey.shade600),),
+          trailing: Text("0", style: kTextStyle.copyWith(color: Colors.grey.shade600, fontWeight: FontWeight.w500, fontFeatures: kTabularFigures),),
         ),
         Divider(),
 

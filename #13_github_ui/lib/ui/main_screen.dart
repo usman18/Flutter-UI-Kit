@@ -34,6 +34,10 @@ class _MainScreenState extends State<MainScreen> {
 
     return BottomNavigationBar(
       selectedItemColor: kAccentColor,
+      unselectedItemColor: Colors.grey.shade600,
+      selectedFontSize: 12,
+      selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+      unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500),
       items: [
       BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.grey.shade600,), label: "Home",
       activeIcon: Icon(Icons.home, color: kAccentColor,)

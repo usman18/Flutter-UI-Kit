@@ -5,6 +5,7 @@ import 'package:food_ordering_app_ui/pages/previous_orders_page.dart';
 import 'package:food_ordering_app_ui/pages/profile_page.dart';
 
 import 'components/action_button.dart';
+import 'styles.dart';
 
 void main() => runApp(FoodOrderingApp());
 
@@ -18,7 +19,8 @@ class FoodOrderingApp extends StatelessWidget {
       title: 'Food App',
       theme: ThemeData(
         useMaterial3: false,
-        primaryColor: Colors.white, colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color(0xff127A73)),
+        fontFamily: 'PlusJakartaSans',
+        primaryColor: Colors.white, colorScheme: ColorScheme.fromSwatch().copyWith(secondary: AppColors.accent),
         // Flutter 1.x coloured a focused (light) TextField with primaryColor; keep that.
         inputDecorationTheme: InputDecorationThemeData(
           focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: Colors.white, width: 2)),
@@ -52,6 +54,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: <Widget>[
             _buildAppBar(),
@@ -66,11 +69,11 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildAppBar() {
     return Padding(
-      padding: const EdgeInsets.all(20.0),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Expanded(child: Text("Menu", style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600, ),)),
+          Expanded(child: Text("Menu", style: AppText.screenTitle,)),
           ActionButton(icon: Icons.add_shopping_cart,),
         ],
       ),
@@ -80,18 +83,20 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildBottomBar() {
     return Container(
-      color: Color(0xffB9D7D5),
+      color: AppColors.mint,
       child: ClipRRect(
         borderRadius: BorderRadius.only(topLeft: Radius.circular(26), topRight: Radius.circular(26,),),
         child: Container(
           color: Colors.white,
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           child: Row(
             children: _bottomBarIcons.map((icon) {
               int position = _bottomBarIcons.indexOf(icon);
               return Expanded(child:
                 Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
                   child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () {
                       setState(() {
                         _currentBottomTabSelected = position;
@@ -100,13 +105,14 @@ class _HomePageState extends State<HomePage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
-                        _currentBottomTabSelected == position ? _getCircle() : Icon(_bottomBarIcons[position]),
-                        Visibility(
-                          visible: position == _currentBottomTabSelected,
-                          child: Text(_bottomBarLabels[position],
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 12,),),
-                        )
+                        _currentBottomTabSelected == position ? _getCircle() : Icon(_bottomBarIcons[position], color: AppColors.ink,),
+                        if (position == _currentBottomTabSelected)
+                          Flexible(
+                            child: Text(_bottomBarLabels[position],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.navLabel,),
+                          ),
                       ],
                     ),
                   ),

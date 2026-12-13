@@ -1,6 +1,7 @@
 import 'package:appointment_app/pages/appointment_request_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'components/appointment_card.dart';
+import 'components/patient_photo.dart';
 import 'constants.dart';
 
 void main() => runApp(AppointmentApp());
@@ -13,6 +14,7 @@ class AppointmentApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         useMaterial3: false,
+        fontFamily: kFontFamily,
         primaryColor: Colors.white, colorScheme: ColorScheme.fromSwatch().copyWith(secondary: Color(0xff2B7EFF)),
       ),
       home: HomePage(),
@@ -33,7 +35,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xffF3F6FF),
+        backgroundColor: kBackgroundColor,
         iconTheme: IconThemeData(
           color: kIndigoDark,
         ),
@@ -41,12 +43,12 @@ class _HomePageState extends State<HomePage> {
         leading: Icon(Icons.drag_handle),
         actions: <Widget>[
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Icon(Icons.calendar_today),
           ),
         ],
       ),
-      backgroundColor: Color(0xffF3F6FF),
+      backgroundColor: kBackgroundColor,
       body: CustomScrollView(
         physics: BouncingScrollPhysics(),
         slivers: <Widget>[
@@ -58,12 +60,9 @@ class _HomePageState extends State<HomePage> {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(28, 24, 28, 8),
               child: Text("Next Appointments",
-                style: TextStyle(color: kIndigoLight,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600
-                ),
+                style: kSectionHeaderStyle,
               ),
             ),
           ),
@@ -80,8 +79,10 @@ class _HomePageState extends State<HomePage> {
           ),
           ),
 
-
-
+          SliverSafeArea(
+            top: false,
+            sliver: SliverToBoxAdapter(child: SizedBox(height: 16)),
+          ),
         ],
       ),
     );
@@ -89,27 +90,20 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildHeaderSection() {
     return Padding(
-      padding: const EdgeInsets.only(left: 28, right: 28, top: 16, bottom: 8),
+      padding: const EdgeInsets.only(left: 28, right: 28, top: 16, bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
             "Welcome Back!",
-            style: TextStyle(
-              color: kIndigoLight,
-              fontSize: 22,
-            ),
+            style: kGreetingStyle,
           ),
           SizedBox(
-            height: 6,
+            height: 4,
           ),
           Text(
             "Doctor Peterson",
-            style: TextStyle(
-              color: kIndigoDark,
-              fontSize: 36,
-              fontWeight: FontWeight.bold,
-            ),
+            style: kScreenTitleStyle,
           ),
         ],
       ),
@@ -117,158 +111,162 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildAppointmentRequestSection() {
-    return InkWell(
-      onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) => AppointmentRequestPage()));
-      },
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
-        margin: EdgeInsets.symmetric(horizontal: 28, vertical: 8),
-        elevation: 8,
-        child: ClipRRect(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-          child: Column(
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.all(16),
-                color: kBlueColor,
-                child: Column(
-                  children: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Text("Appointment Request",
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[300],
-                          ),
-                        ),
-
-                        Icon(Icons.more_vert,
-                          color: Colors.grey[300],
-                        )
-                      ],
-                    ),
-
-                    Row(
-                      children: <Widget>[
-                        Icon(Icons.watch_later,
-                          color: Colors.grey[100],
-                        ),
-
-                        SizedBox(width: 8,),
-
-                        Text("12 Jan 2020, 8am - 10am",
-                          style: TextStyle(
-                            color: Colors.grey[100],
-                            fontSize: 16,
-                          ),
-                        ),
-
-                      ],
-                    ),
-
-                  ],
-                ),
-              ),
-
-              Container(
-                padding: EdgeInsets.all(16),
-                color: Colors.white,
-                child: Column(
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Hero(
-                          tag: 1,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.all(Radius.circular(16)),
-                            child: Image.network("https://www.thefamouspeople.com/profiles/images/edward-snowden-5.jpg",
-                              height: 56,
-                              width: 56,
-                              fit: BoxFit.fill,
+    const borderRadius = BorderRadius.all(Radius.circular(kLargeCardRadius));
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 28, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        boxShadow: softShadow(opacity: 0.12),
+      ),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Material(
+          color: Colors.white,
+          child: InkWell(
+            onTap: () {
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => AppointmentRequestPage()));
+            },
+            child: Column(
+              children: <Widget>[
+                Container(
+                  padding: EdgeInsets.fromLTRB(16, 16, 8, 16),
+                  color: kBlueColor,
+                  child: Column(
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          Text("Appointment Request",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.2,
+                              color: Colors.white.withValues(alpha: 0.8),
                             ),
+                          ),
+
+                          Icon(Icons.more_vert,
+                            color: Colors.white.withValues(alpha: 0.8),
                           )
-                        ),
+                        ],
+                      ),
 
-                        SizedBox(width: 16,),
+                      SizedBox(height: 8,),
 
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text("Louis",
-                                style: TextStyle(
-                                  color: kIndigoDark,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600
-                                ),
-                              ),
-                              SizedBox(height: 4,),
-                              Text("Patterson",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600
-                                ),
-                              )
-                            ],
+                      Row(
+                        children: <Widget>[
+                          Icon(Icons.watch_later,
+                            color: Colors.white,
+                            size: 20,
                           ),
-                        ),
 
-                        Icon(Icons.info_outline,
-                          color: kBlueColor,
-                          size: 25,
-                        )
-                      ],
-                    ),
+                          SizedBox(width: 8,),
 
-                    SizedBox(
-                      height: 12,
-                    ),
-
-                    Row(
-                      children: <Widget>[
                           Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: TextButton(onPressed: (){},
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  backgroundColor: kBlueColor,
-                                  padding: EdgeInsets.symmetric(horizontal: 16),
-                                  minimumSize: Size(88, 36),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
-                                ),
-                                child: Text("ACCEPT",),
+                            child: Text("12 Jan 2020, 8am - 10am",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                fontFeatures: [FontFeature.tabularFigures()],
                               ),
                             ),
                           ),
 
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4),
-                              child: TextButton(onPressed: (){},
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Colors.grey[700],
-                                  backgroundColor: Colors.grey[300],
-                                  padding: EdgeInsets.symmetric(horizontal: 16),
-                                  minimumSize: Size(88, 36),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
-                                ),
-                                child: Text("DECLINE",),
-                              ),
-                            ),
-                          ),
+                        ],
+                      ),
 
-                      ],
-                    )
-
-
-                  ],
+                    ],
+                  ),
                 ),
-              )
 
-            ],
+                Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Column(
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Hero(
+                            tag: 1,
+                            child: PatientPhoto(size: 56),
+                          ),
+
+                          SizedBox(width: 16,),
+
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text("Louis",
+                                  style: kNameStyle,
+                                ),
+                                SizedBox(height: 2,),
+                                Text("Patterson",
+                                  style: kNameStyle,
+                                )
+                              ],
+                            ),
+                          ),
+
+                          Icon(Icons.info_outline,
+                            color: kBlueColor,
+                            size: 24,
+                          )
+                        ],
+                      ),
+
+                      SizedBox(
+                        height: 16,
+                      ),
+
+                      Row(
+                        children: <Widget>[
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4),
+                                child: TextButton(onPressed: (){},
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    backgroundColor: kBlueColor,
+                                    padding: EdgeInsets.symmetric(horizontal: 16),
+                                    minimumSize: Size(88, 44),
+                                    textStyle: kButtonLabelStyle,
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(22))),
+                                  ),
+                                  child: Text("ACCEPT",),
+                                ),
+                              ),
+                            ),
+
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4),
+                                child: TextButton(onPressed: (){},
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: Colors.grey[700],
+                                    backgroundColor: Colors.grey[200],
+                                    padding: EdgeInsets.symmetric(horizontal: 16),
+                                    minimumSize: Size(88, 44),
+                                    textStyle: kButtonLabelStyle,
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(22))),
+                                  ),
+                                  child: Text("DECLINE",),
+                                ),
+                              ),
+                            ),
+
+                        ],
+                      )
+
+
+                    ],
+                  ),
+                )
+
+              ],
+            ),
           ),
         ),
       ),

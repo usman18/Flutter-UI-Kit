@@ -20,11 +20,16 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
   bool gridView = false;
 
   bool pokemonsFetched = false;
+  bool fetchFailed = false;
   late Pokemons pokemons;
 
   @override
   void initState() {
     super.initState();
+    _fetchPokemons();
+  }
+
+  void _fetchPokemons() {
     PokemonUtils.getPokemons()
       .then((res) {
         Response response = res;
@@ -34,6 +39,13 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
         if (!mounted) return;
         setState(() {
           pokemonsFetched = true;
+        });
+      })
+      .catchError((Object error) {
+        debugPrint("Could not load pokemons: $error");
+        if (!mounted) return;
+        setState(() {
+          fetchFailed = true;
         });
       });
   }
@@ -51,18 +63,46 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
           })
         ],
       ),
-      body: pokemonsFetched ? _buildUI() : Center(
+      body: pokemonsFetched ? _buildUI() : fetchFailed ? _buildErrorUI() : Center(
         child: CircularProgressIndicator(),
       )
+    );
+  }
+
+  Widget _buildErrorUI() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(Icons.wifi_off_rounded, size: 48, color: Colors.grey.shade400),
+            SizedBox(height: 16,),
+            Text("Couldn't load the Pokedex",
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            SizedBox(height: 8,),
+            TextButton(
+              onPressed: () {
+                setState(() {
+                  fetchFailed = false;
+                });
+                _fetchPokemons();
+              },
+              child: Text("Try again"),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildGridView() {
     return GridView.count(crossAxisCount: 2,
       childAspectRatio: 0.62,
-      mainAxisSpacing: 4,
       physics: BouncingScrollPhysics(),
-      padding: EdgeInsets.all(4),
+      padding: EdgeInsets.all(8),
       children: pokemons.pokemonList.map((pokemon) {
         return InkWell(
           onTap: () {
@@ -92,6 +132,7 @@ class _PokemonsScreenState extends State<PokemonsScreen> {
       );
     },
       itemCount: pokemons.pokemonList.length,
+      padding: EdgeInsets.symmetric(vertical: 8),
     );
   }
 
